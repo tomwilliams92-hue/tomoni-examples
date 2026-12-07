@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Intelligent Electrical NW: electricians and smart home installers in Wrexham</title><meta name="description" content="Electrical installation, smart lighting and heating, gate automation and EV chargers from Wrexham, covering North Wales and the North West. Send a photo of the job and your postcode.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--brand:#3b7a0c;--brand-ink:#ffffff;--brand-text:#3b7a0c;--accent:#8fd02f;--dark:#0f1d09;--bg:#ffffff;--alt:#f0f5ea;--ink:#16210f;--fd:"Archivo",Georgia,serif;--ft:"Figtree",system-ui,sans-serif}
+/* Tomoni master template. Colours and fonts come from each business (render.py :root). */
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--ft);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(100% - 64px,1200px);margin:0 auto}
+h1,h2,h3{font-family:var(--fd);font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.2vw,72px);line-height:1.02}
+h2{font-size:clamp(30px,3.4vw,46px);line-height:1.08;max-width:22ch}
+h3{font-size:21px;line-height:1.25}
+.muted{color:color-mix(in srgb,currentColor 58%,transparent)}
+h2 .muted{display:inline}
+.lead{font-size:19px;line-height:1.55;max-width:56ch}
+.kicker,.eyebrow{font:600 14px/1.3 var(--ft);letter-spacing:.02em;color:var(--brand-text);margin:0 0 18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:12px;font:600 16px var(--ft);text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn--primary{background:var(--brand);color:var(--brand-ink)}
+.btn--secondary{border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.btn--light{background:#fff;color:var(--dark)}
+.btn--ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+.nav__bar{display:flex;align-items:center;gap:32px;height:96px}
+.nav nav{display:flex;gap:28px;margin-left:auto;font-weight:500;font-size:15px}
+.nav nav a{text-decoration:none;opacity:.8}.nav nav a:hover{opacity:1}
+.nav .btn{height:44px;font-size:15px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 24px var(--fd)}
+.logo img{width:auto;max-height:76px}
+.logo span{white-space:nowrap}
+
+/* hero: full width like withtomoni.com (Tom, 20.11.2026). Their photo under a dark brand-tinted
+   overlay, white centred text; facts and the "big change" card along the bottom. Fills the first
+   desktop screen under the nav, so the email picture is all hero. */
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--dark);min-height:min(804px,calc(100svh - 96px));display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:64px 0 32px}
+.hero__bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 52% 42% at 50% 44%,color-mix(in srgb,var(--dark) 52%,transparent),transparent 78%),linear-gradient(180deg,color-mix(in srgb,var(--dark) 34%,transparent),color-mix(in srgb,var(--dark) 22%,transparent) 45%,color-mix(in srgb,var(--dark) 86%,transparent))}
+.hero h1,.hero p{text-shadow:0 1px 3px rgba(0,0,0,.35),0 2px 16px rgba(0,0,0,.4)}
+.hero--marks::before{background:radial-gradient(ellipse 85% 75% at 50% 0%,color-mix(in srgb,var(--brand) 75%,transparent),transparent 72%)}
+.hero__inner{display:flex;flex-direction:column;align-items:center;text-align:center;margin-block:auto}
+/* hero.align left/right: when the photo's subject sits on one side, the text takes the other half */
+.hero--left .hero__inner,.hero--right .hero__inner{align-items:flex-start;text-align:left}
+.hero--left .hero__inner{padding-right:44%}.hero--right .hero__inner{padding-left:52%}
+.hero--left .lead,.hero--right .lead{max-width:46ch}
+.hero--left .btns,.hero--right .btns{justify-content:flex-start}
+.hero--left::before{background:linear-gradient(90deg,color-mix(in srgb,var(--dark) 78%,transparent),color-mix(in srgb,var(--dark) 40%,transparent) 50%,color-mix(in srgb,var(--dark) 6%,transparent)),linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--dark) 85%,transparent))}
+.hero--right::before{background:linear-gradient(270deg,color-mix(in srgb,var(--dark) 78%,transparent),color-mix(in srgb,var(--dark) 40%,transparent) 50%,color-mix(in srgb,var(--dark) 6%,transparent)),linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--dark) 85%,transparent))}
+.hero .kicker{color:#fff;opacity:.85}
+.hero h1{font-size:clamp(40px,4.6vw,64px);max-width:20ch;margin-bottom:18px;text-shadow:0 2px 28px rgba(0,0,0,.3)}
+.hero .lead{margin:0;max-width:60ch;opacity:.94;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.hero .btns{justify-content:center}
+.hero .btn--ghost{border:2px solid #fff;background:rgba(255,255,255,.12)}
+.hero .gbadge{color:var(--ink);margin-top:24px}
+.hero--marks{padding-top:44px;gap:32px}
+.hero__marks{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:24px}
+.hero__marks img{height:88px;width:auto;max-width:200px;object-fit:contain;background:#fff;border-radius:14px;padding:10px}
+.hero__bar{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:end}
+.facts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:48px}
+.facts li{display:flex;flex-direction:column}
+.facts b{font:600 30px/1.1 var(--fd);letter-spacing:-.02em}
+.facts span{font-size:14px;opacity:.75}
+.hero__card{color:var(--ink);background:#fff;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;box-shadow:0 12px 32px rgba(0,0,0,.25);font-size:15px}
+.hero__card .eyebrow{margin:0 0 4px;font-size:13px}
+.hero__card b{font:600 18px/1.3 var(--ft)}
+.hero__card a{margin-top:8px;font-weight:600;color:var(--brand-text);text-decoration:none}
+
+/* sections: as tall as their content */
+.sec{padding:72px 0}
+.sec h2{margin-bottom:32px}
+.sec--alt{background:var(--alt)}
+.sec--dark{background:var(--dark);color:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split--top{align-items:start}
+
+.cards{display:grid;gap:20px;grid-template-columns:repeat(4,1fr)}
+.cards--3{grid-template-columns:repeat(3,1fr)}.cards--5,.cards--6{grid-template-columns:repeat(3,1fr)}.cards--2{grid-template-columns:1fr 1fr}
+.card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+.card__img{aspect-ratio:4/3;width:100%;object-fit:cover}
+.card__icon{width:64px;height:64px;object-fit:contain;margin:24px 24px 0}
+.card__body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card__body p{margin:0;font-size:16px;opacity:.78}
+.card__cta{margin-top:auto;padding-top:10px;font-weight:600;color:var(--brand-text);text-decoration:none}
+
+.steps{list-style:none;padding:0;margin:0 0 32px;display:grid;gap:22px}
+.steps li{display:flex;gap:18px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--dark);display:grid;place-items:center;font-weight:700}
+.steps p{margin:4px 0 0;opacity:.75;font-size:16px}
+.mock{background:#fff;color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+
+.groups{display:grid;gap:28px}
+.group h3{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.group h3 img{width:30px;height:30px;object-fit:contain}
+.group ul{list-style:none;margin:0;padding:0}
+.group li{padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.form{background:#fff;border-radius:20px;padding:32px;display:grid;gap:14px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.form p{margin:0}
+.form__grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.form input{height:48px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:10px;padding:0 14px;font:16px var(--ft);background:var(--bg)}
+.form .btn{border:0;cursor:pointer;justify-self:start}
+
+.about__img{border-radius:22px;aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.bigfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:36px 0 0}
+.bigfacts dt{font:600 34px/1.1 var(--fd);color:var(--brand-text)}
+.bigfacts dd{margin:6px 0 0;font-size:15px;opacity:.75}
+
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quote{margin:0;background:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.quote blockquote{margin:0;font-size:17px;line-height:1.55}
+.quote figcaption{margin-top:auto;font-weight:600;font-size:15px}
+
+
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.logos div{background:#fff;border-radius:14px;height:132px;display:grid;place-items:center;padding:20px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.logos img{max-height:68px;max-width:75%;object-fit:contain}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery img{aspect-ratio:1;object-fit:cover;border-radius:16px;width:100%}
+
+/* close + footer */
+.foot{background:var(--dark);color:#fff;padding:72px 0 32px}
+.close{padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.15)}
+.close h2{font-size:clamp(36px,4.4vw,60px);max-width:18ch}
+.close .lead{opacity:.8;margin-top:16px}
+.foot__cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding:36px 0;font-size:15px}
+.foot__cols h3{font:600 14px var(--ft);opacity:.6;margin-bottom:12px}
+.foot__cols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot__brand p{opacity:.75;max-width:36ch}
+.foot .logo{color:#fff}
+.foot .logo img{background:#fff;border-radius:10px;padding:6px}
+.legal{font-size:13px;opacity:.55;margin:0}
+
+@media (max-width:1000px){
+  .split{grid-template-columns:1fr;gap:40px}
+  .cards,.cards--3,.cards--5,.cards--6,.quotes{grid-template-columns:1fr 1fr}
+  .nav nav{display:none}.nav .btn{margin-left:auto}
+  .hero{min-height:0}.hero__bar{grid-template-columns:1fr;gap:28px}
+  .foot__cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 40px)}
+  .hero{padding:56px 0 32px;gap:40px}.sec{padding:64px 0}.foot{padding-top:64px}
+  .hero__marks img{height:68px;max-width:150px}
+  .hero--left .hero__inner,.hero--right .hero__inner{padding:0}
+  .hero--left,.hero--right{padding-top:0}
+  .hero--left .hero__bg,.hero--right .hero__bg{position:relative;inset:auto;z-index:0;height:300px}
+  .hero--left::before,.hero--right::before{display:none}
+  .hero--left::before,.hero--right::before{background:linear-gradient(180deg,color-mix(in srgb,var(--dark) 70%,transparent),color-mix(in srgb,var(--dark) 60%,transparent) 50%,color-mix(in srgb,var(--dark) 90%,transparent))}
+  .cards,.cards--2,.cards--3,.cards--5,.cards--6,.quotes,.logos,.gallery,.form__grid,.bigfacts{grid-template-columns:1fr}
+  .logos{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}
+  .nav .btn{display:none}
+  .facts{gap:24px}
+  .foot__cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* the "fix" mock: a small working-looking form */
+.qm{display:grid;gap:14px;font-size:15px}
+.qm__h{font:600 22px var(--fd);margin:0}
+.qm label{display:grid;gap:6px;font-weight:500;font-size:13px;opacity:.9}
+.qm__f{display:flex;align-items:center;height:46px;border:1.5px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:10px;padding:0 14px;font-size:15px;font-weight:400}
+.qm__ph{display:flex;gap:8px}.qm__ph img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+.qm__b{display:flex;align-items:center;justify-content:center;height:50px;border-radius:12px;background:var(--brand);color:var(--brand-ink);font-weight:600}
+.qm__r{margin:0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--brand) 10%,#fff);color:color-mix(in srgb,var(--brand-text) 78%,#000);font-weight:600}
+
+.split--solo{grid-template-columns:1fr}
+.split--solo .lead{max-width:70ch}
+@media (max-width:640px){.facts{grid-template-columns:1fr 1fr}}
+
+/* Google rating: badge in the hero, summary + cards in reviews (like the Holyhead and Prestatyn examples) */
+.g{width:22px;height:22px;flex:none}
+.stars{display:inline-block;font-size:18px;line-height:1;letter-spacing:2px;background:linear-gradient(90deg,#f5b301 var(--r),#d9d9d9 var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars::before{content:"★★★★★"}
+.gbadge{display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding:12px 18px;background:#fff;border-radius:14px;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.07);font-size:14px}
+.gbadge .g{width:30px;height:30px}
+.gbadge b{display:block;font-size:16px}
+.gbadge em{font-style:normal;font-weight:600}
+.rv__row{display:grid;gap:20px}
+.rv__row--g{grid-template-columns:220px 1fr;align-items:center}
+.rv__sum{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.rv__sum b{font:600 26px var(--fd)}
+.rv__sum .stars{font-size:28px}
+.rv__sum span{font-size:15px}
+.rv__word{display:flex;align-items:center;gap:6px;font-weight:600;font-size:18px!important}
+.rv__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rv{margin:0;background:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.rv__top{display:flex;align-items:center;gap:12px}
+.rv__top>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.rv__top small{font-size:13px;opacity:.65}
+.rv__av{width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:600}
+.rv blockquote{margin:0;font-size:16px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rv__more{margin-top:auto;font-size:14px;color:inherit}
+.rv__btns{justify-content:center}
+.rv__btns .g{width:18px;height:18px;margin-right:8px}
+@media (max-width:1000px){.rv__row--g{grid-template-columns:1fr}.rv__cards{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.rv__cards{grid-template-columns:1fr}.nav__bar{height:76px}.logo img{max-height:56px}}
+
+/* hero.shade "light" (07.12.2026): lighter overlay for photos the standard one makes too dark; text keeps a soft shadow */
+.hero--light::before{background:radial-gradient(ellipse 52% 40% at 50% 46%,color-mix(in srgb,var(--dark) 62%,transparent),transparent 80%),linear-gradient(180deg,color-mix(in srgb,var(--dark) 30%,transparent),color-mix(in srgb,var(--dark) 14%,transparent) 42%,color-mix(in srgb,var(--dark) 72%,transparent) 74%,color-mix(in srgb,var(--dark) 94%,transparent))}
+.hero--light h1,.hero--light p,.hero--light .facts{text-shadow:0 1px 3px rgba(0,0,0,.5),0 2px 18px rgba(0,0,0,.55)}
+</style></head><body id="top">
+<header class="nav"><div class="wrap nav__bar"><a class="logo" href="#top"><img src="img/logo.png" alt="Intelligent Electrical NW" style="height:76px"></a><nav><a href="#services">Services</a><a href="#how">Send a photo</a><a href="#work">Our work</a><a href="#about">About</a><a href="#reviews">Reviews</a></nav><a class="btn btn--primary" href="#how">Send a photo of the job</a></div></header>
+<main><section class="hero"><img class="hero__bg" src="img/p47.jpg" alt="A bright kitchen with herringbone flooring, under-cabinet lighting and double ovens" style="object-position:50% 50%">
+  <div class="wrap hero__inner">
+    <p class="kicker">Wrexham · North Wales</p>
+    <h1>We&#x27;ll bring your ideas to life.</h1>
+    <p class="lead">Electrical work, smart lighting and heating, gates and EV chargers, from a few extra sockets to a full rewire. Based in Wrexham, covering North Wales and the North West.</p>
+    <div class="btns"><a class="btn btn--primary" href="#how">Send a photo of the job</a><a class="btn btn--ghost" href="#services">See our services</a></div>
+    <a class="gbadge" href="https://www.google.com/maps/place/Intelligent+Electrical+NW/@53.0508635,-2.9169559,17z/data=!3m1!4b1!4m6!3m5!1s0x20b6f22d8283041f:0x37e81989a88f7390!8m2!3d53.0508635!4d-2.9169559!16s%2Fg%2F11v40tzsqk" target="_blank" rel="noopener"><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span><b>Rated excellent</b><span class="stars" style="--r:100.0%" aria-label="5.0 out of 5 stars"></span> <em>5.0</em> · 30 Google reviews</span></a>
+  </div>
+  <div class="wrap hero__bar"><ul class="facts"><li><b>NAPIT</b><span>accredited electricians</span></li><li><b>KNX</b><span>certified partner</span></li><li><b>5.0</b><span>from 30 Google reviews</span></li></ul><div class="hero__card"><span class="eyebrow">Quote</span><b>Send a photo and your postcode</b><span class="muted">A picture of the fuse board or the spot, so Matt can see the job before he replies.</span><a href="#how">Try it →</a></div></div>
+</section><section class="sec" id="services"><div class="wrap"><h2>From a few extra sockets to a full rewire.</h2><div class="cards cards--4"><article class="card card--photo"><img class="card__img" src="img/p35.jpg" alt="A wired consumer unit with a row of breakers" loading="lazy"><div class="card__body"><h3>Electrical installation and EV chargers</h3><p>Whether it&#x27;s a few additional sockets and lights in your living room or a full rewire, we&#x27;ll bring your ideas to life.</p><a class="card__cta" href="#how">Send a photo →</a></div></article><article class="card card--photo"><img class="card__img" src="img/panel.jpg" alt="A hand touching a smart home control panel on a wall" loading="lazy"><div class="card__body"><h3>Smart lighting</h3><p>KNX is one of the very best smart home systems, and we&#x27;re a certified KNX partner.</p><a class="card__cta" href="#how">Send a photo →</a></div></article><article class="card card--photo"><img class="card__img" src="img/p11.jpg" alt="A bank of wall switches, sockets and a thermostat showing 22.5 degrees" loading="lazy"><div class="card__body"><h3>Smart heating</h3><p>Control your heating from your phone, tablet or voice with a smart thermostat or smart heating system.</p><a class="card__cta" href="#how">Send a photo →</a></div></article><article class="card card--photo"><img class="card__img" src="img/gate.jpg" alt="A pair of green wooden gates fitted with gate motors" loading="lazy"><div class="card__body"><h3>Gate automation and video intercom</h3><p>Outstanding quality entrance gates and intercom systems, using our favourite brand, BFT. We also fit CCTV, alarms and networks.</p><a class="card__cta" href="#how">Send a photo →</a></div></article></div></div></section><section class="sec sec--dark" id="how"><div class="wrap split">
+  <div><h2>Send a photo of the job and we&#x27;ll see it before we reply. <span class="muted">An EV charger, new lighting or smart home job: show us the spot.</span></h2><ol class="steps"><li><span class="num">1</span><div><h3>Say what you&#x27;d like done</h3><p>An EV charger, lighting, a rewire, smart heating or a gate. Pick the nearest.</p></div></li><li><span class="num">2</span><div><h3>Add a photo and your postcode</h3><p>A picture of the fuse board or the spot where it&#x27;s going, and where you are.</p></div></li><li><span class="num">3</span><div><h3>Hear back from Matt</h3><p>Matt has seen the job before he replies, so you get a straight answer.</p></div></li></ol><a class="btn btn--light" href="#contact">Send a photo of the job</a></div>
+  <div class="mock"><div class='qm'><p class='qm__h'>Send us the job</p><label>What would you like done?<span class='qm__f'>EV charger at the house</span></label><label>Photo of the fuse board or the spot<span class='qm__f'>2 photos added</span></label><label>Postcode<span class='qm__f'>LL13</span></label><span class='qm__b'>Send to Intelligent Electrical</span><p class='qm__r'>✓ Sent. Matt will look at your photos and reply.</p></div></div>
+</div></section><section class="sec" id="work"><div class="wrap"><h2>A few of our favourite jobs. <span class="muted">Kitchens, gardens and living rooms across Wrexham and beyond.</span></h2><div class="gallery"><img src="img/p07.jpg" alt="A courtyard patio under festoon lights at night" loading="lazy"><img src="img/p17.jpg" alt="A garden room lit up at dusk with a path of lights" loading="lazy"><img src="img/p22.jpg" alt="A house at dusk with warm light in the windows" loading="lazy"><img src="img/p21.jpg" alt="A media wall with warm LED lit shelves" loading="lazy"><img src="img/p24.jpg" alt="A fireplace with oak beam and lit shelves either side" loading="lazy"><img src="img/p20.jpg" alt="A kitchen with plinth lighting and bi-fold doors to the garden" loading="lazy"></div></div></section><section class="sec" id="about"><div class="wrap split split--top"><div><h2>Two friends, a shared passion for smart technology.</h2><p class="lead">Intelligent Electrical was established in 2022 by two friends after years of working together, and is now led by managing director Matt Jones. Matt trained at college in Deeside, worked his way up on high-end projects around the North West, and became NAPIT accredited before moving into smart homes, with KNX, BFT automation and Hikvision training behind him.</p><dl class="bigfacts"><div><dt>2022</dt><dd>established</dd></div><div><dt>NAPIT</dt><dd>accredited</dd></div><div><dt>KNX</dt><dd>certified partner</dd></div></dl></div><div><img class="about__img" src="img/p46.jpg" alt="An open-plan living room with a rooflight, wall lights and spotlights" loading="lazy"></div></div></section><section class="sec sec--alt" id="reviews"><div class="wrap"><h2>Don&#x27;t just take our word for it.</h2><div class="rv__row rv__row--g"><div class="rv__sum"><b>Excellent</b><span class="stars" style="--r:100.0%" aria-label="5.0 out of 5 stars"></span><span>Based on <a href="https://www.google.com/maps/place/Intelligent+Electrical+NW/@53.0508635,-2.9169559,17z/data=!3m1!4b1!4m6!3m5!1s0x20b6f22d8283041f:0x37e81989a88f7390!8m2!3d53.0508635!4d-2.9169559!16s%2Fg%2F11v40tzsqk" target="_blank" rel="noopener">30 reviews</a></span><span class="rv__word"><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google</span></div><div class="rv__cards"><figure class="rv"><div class="rv__top"><span class="rv__av">M</span><span><b>Mark Hone</b><small>Google review</small></span><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="stars" style="--r:100.0%" aria-label="5 out of 5 stars"></span><blockquote>“Matt is a very creative and thorough electrician. We are pleased with all the work he has done for us, which is a considerable amount: we have had a complete re-wire and new kitchen, utility and bathroom extension. There are also some excellent touches like safety lights for the stairs and very organised switch labelling and fuse box. A very professional job!”</blockquote><a class="rv__more" href="https://www.google.com/maps/place/Intelligent+Electrical+NW/@53.0508635,-2.9169559,17z/data=!3m1!4b1!4m6!3m5!1s0x20b6f22d8283041f:0x37e81989a88f7390!8m2!3d53.0508635!4d-2.9169559!16s%2Fg%2F11v40tzsqk" target="_blank" rel="noopener">Read the full review</a></figure><figure class="rv"><div class="rv__top"><span class="rv__av">J</span><span><b>Johnimus Prime</b><small>Google review</small></span><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="stars" style="--r:100.0%" aria-label="5 out of 5 stars"></span><blockquote>“Highly recommended. Matt and his team impressed us very much with their approachability, professionalism, knowledge, and the overall quality of their work. They worked superbly in coordination with our builder on our extension, capably rewiring and installing new cabling, adding new power points and installing the lighting. They also completed additional works for us, installing a car charging point, adding a bathroom vent, and replacing the consumer board. All work was done to a superb standard with a very high attention to detail. We will use them as our preferred electrician for any future works - thanks Matt &amp; team!”</blockquote><a class="rv__more" href="https://www.google.com/maps/place/Intelligent+Electrical+NW/@53.0508635,-2.9169559,17z/data=!3m1!4b1!4m6!3m5!1s0x20b6f22d8283041f:0x37e81989a88f7390!8m2!3d53.0508635!4d-2.9169559!16s%2Fg%2F11v40tzsqk" target="_blank" rel="noopener">Read the full review</a></figure><figure class="rv"><div class="rv__top"><span class="rv__av">D</span><span><b>David Cleminson</b><small>Google review</small></span><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="stars" style="--r:100.0%" aria-label="5 out of 5 stars"></span><blockquote>“Very Impressed with Matt and Finn’s standard of work. They worked alongside our Landscaper to create state of the art oudoor lighting and power. They worked round the Landscaper to make sure everything was fitted at the right time, often turning up just for a small job so the rest of the work could progress.
+They were flexible and assisting with design and suggestions when we changed our minds, and nothing was too much trouble.
+Definitely recommend 100%.”</blockquote><a class="rv__more" href="https://www.google.com/maps/place/Intelligent+Electrical+NW/@53.0508635,-2.9169559,17z/data=!3m1!4b1!4m6!3m5!1s0x20b6f22d8283041f:0x37e81989a88f7390!8m2!3d53.0508635!4d-2.9169559!16s%2Fg%2F11v40tzsqk" target="_blank" rel="noopener">Read the full review</a></figure></div></div><div class="btns rv__btns"><a class="btn btn--primary" href="https://www.google.com/maps/place/Intelligent+Electrical+NW/@53.0508635,-2.9169559,17z/data=!3m1!4b1!4m6!3m5!1s0x20b6f22d8283041f:0x37e81989a88f7390!8m2!3d53.0508635!4d-2.9169559!16s%2Fg%2F11v40tzsqk" target="_blank" rel="noopener">Read all 30 reviews on Google</a><a class="btn btn--secondary" href="https://www.google.com/maps/place/Intelligent+Electrical+NW/@53.0508635,-2.9169559,17z/data=!3m1!4b1!4m6!3m5!1s0x20b6f22d8283041f:0x37e81989a88f7390!8m2!3d53.0508635!4d-2.9169559!16s%2Fg%2F11v40tzsqk" target="_blank" rel="noopener"><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Leave a review</a></div></div></section></main><footer class="foot" id="contact"><div class="wrap">
+  <div class="close"><h2>Got an idea? Send us a photo.</h2><p class="lead">Based at Bryn Business Centre, Wrexham, and covering North Wales and the North West.</p><div class="btns"><a class="btn btn--light" href="#how">Send a photo of the job</a><a class="btn btn--ghost" href="tel:07515702584">Call 07515 702584</a></div></div>
+  <div class="foot__cols"><div class="foot__brand"><a class="logo" href="#top"><img src="img/logo.png" alt="Intelligent Electrical NW" style="height:76px"></a><p>Electrical installation, smart homes, gate automation and EV chargers from Wrexham.</p></div><div><h3>Services</h3><ul><li>Electrical installation</li><li>EV chargers</li><li>Smart lighting and heating</li><li>Gates and video intercom</li><li>CCTV, alarms and networks</li></ul></div><div><h3>Area</h3><ul><li>Wrexham</li><li>North Wales</li><li>North West England</li></ul></div><div><h3>Contact</h3><ul><li>07515 702584</li><li>Info@ienw.co.uk</li><li>Unit MK, Bryn Business Centre, Wrexham, LL13 9UT</li></ul></div></div>
+  <p class="legal">© 2026 Intelligent Electrical NW · Example homepage made by Tomoni</p>
+</div></footer>
+</body></html>
