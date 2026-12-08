@@ -53,7 +53,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .hero--left .btns,.hero--right .btns{justify-content:flex-start}
 .hero--left::before{background:linear-gradient(90deg,color-mix(in srgb,var(--dark) 78%,transparent),color-mix(in srgb,var(--dark) 40%,transparent) 50%,color-mix(in srgb,var(--dark) 6%,transparent)),linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--dark) 85%,transparent))}
 .hero--right::before{background:linear-gradient(270deg,color-mix(in srgb,var(--dark) 78%,transparent),color-mix(in srgb,var(--dark) 40%,transparent) 50%,color-mix(in srgb,var(--dark) 6%,transparent)),linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--dark) 85%,transparent))}
-.hero .kicker{color:#fff;opacity:.85}
+.hero .kicker{color:#fff;opacity:1;text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 14px rgba(0,0,0,.5)}
+.hero h1{text-wrap:balance}
+/* side-aligned heroes have a narrow column: slightly smaller headline so it fits in 2-3 lines (08.12.2026) */
+.hero.hero--left h1,.hero.hero--right h1{font-size:clamp(38px,3.9vw,56px)}.hero .lead{text-wrap:pretty}
 .hero h1{font-size:clamp(40px,4.6vw,64px);max-width:20ch;margin-bottom:18px;text-shadow:0 2px 28px rgba(0,0,0,.3)}
 .hero .lead{margin:0;max-width:60ch;opacity:.94;text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .hero .btns{justify-content:center}
@@ -206,12 +209,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 /* hero.shade "light" (07.12.2026): lighter overlay for photos the standard one makes too dark; text keeps a soft shadow */
 .hero--light::before{background:radial-gradient(ellipse 52% 40% at 50% 46%,color-mix(in srgb,var(--dark) 62%,transparent),transparent 80%),linear-gradient(180deg,color-mix(in srgb,var(--dark) 30%,transparent),color-mix(in srgb,var(--dark) 14%,transparent) 42%,color-mix(in srgb,var(--dark) 72%,transparent) 74%,color-mix(in srgb,var(--dark) 94%,transparent))}
 .hero--light h1,.hero--light p,.hero--light .facts{text-shadow:0 1px 3px rgba(0,0,0,.5),0 2px 18px rgba(0,0,0,.55)}
+
+/* busy photo behind the words: darken the photo itself (hero.shade "strong", 08.12.2026) */
+.hero--strong .hero__bg{filter:brightness(.68) saturate(.9)}
 </style></head><body id="top">
 <header class="nav"><div class="wrap nav__bar"><a class="logo" href="#top"><img src="img/logo.jpg" alt="Northline Roofing &amp; Building Ltd" style="height:72px"></a><nav><a href="#services">Services</a><a href="#how">Send photos</a><a href="#reviews">Reviews</a><a href="#about">About</a></nav><a class="btn btn--primary" href="#how">Get a free quote</a></div></header>
 <main><section class="hero"><img class="hero__bg" src="img/hero.jpg" alt="Aerial view of a freshly tiled grey roof on a bungalow, with the roofing team and scaffold alongside" style="object-position:30% 40%">
   <div class="wrap hero__inner">
     <p class="kicker">Colwyn Bay · Conwy</p>
-    <h1>Roofs built to handle the North Wales weather</h1>
+    <h1>20 years of roofing across North Wales</h1>
     <p class="lead">Roofers based in Colwyn Bay, working for homeowners, landlords and businesses across Conwy, Llandudno, Anglesey and Gwynedd. Quality workmanship and honest advice.</p>
     <div class="btns"><a class="btn btn--primary" href="#how">Get a free quote</a><a class="btn btn--ghost" href="#services">See our services</a></div>
     <a class="gbadge" href="https://www.google.com/maps/place/Northline+Roofing+%26+Building+Ltd/@53.249685,-3.4918322,10z/data=!3m1!4b1!4m6!3m5!1s0xa44e2eed08c786bd:0x65394de859735a4b!8m2!3d53.249685!4d-3.4918322!16s%2Fg%2F11vwd85c7r" target="_blank" rel="noopener"><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span><b>Rated excellent</b><span class="stars" style="--r:100.0%" aria-label="5.0 out of 5 stars"></span> <em>5.0</em> · 31 Google reviews</span></a>

@@ -42,7 +42,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
    desktop screen under the nav, so the email picture is all hero. */
 .hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--dark);min-height:min(804px,calc(100svh - 96px));display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:64px 0 32px}
 .hero__bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 55% 50% at 50% 42%,color-mix(in srgb,var(--dark) 45%,transparent),transparent 75%),linear-gradient(180deg,color-mix(in srgb,var(--dark) 58%,transparent),color-mix(in srgb,var(--dark) 44%,transparent) 45%,color-mix(in srgb,var(--dark) 88%,transparent))}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 52% 42% at 50% 44%,color-mix(in srgb,var(--dark) 52%,transparent),transparent 78%),linear-gradient(180deg,color-mix(in srgb,var(--dark) 34%,transparent),color-mix(in srgb,var(--dark) 22%,transparent) 45%,color-mix(in srgb,var(--dark) 86%,transparent))}
+.hero h1,.hero p{text-shadow:0 1px 3px rgba(0,0,0,.35),0 2px 16px rgba(0,0,0,.4)}
 .hero--marks::before{background:radial-gradient(ellipse 85% 75% at 50% 0%,color-mix(in srgb,var(--brand) 75%,transparent),transparent 72%)}
 .hero__inner{display:flex;flex-direction:column;align-items:center;text-align:center;margin-block:auto}
 /* hero.align left/right: when the photo's subject sits on one side, the text takes the other half */
@@ -50,9 +51,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .hero--left .hero__inner{padding-right:44%}.hero--right .hero__inner{padding-left:52%}
 .hero--left .lead,.hero--right .lead{max-width:46ch}
 .hero--left .btns,.hero--right .btns{justify-content:flex-start}
-.hero--left::before{background:linear-gradient(90deg,color-mix(in srgb,var(--dark) 86%,transparent),color-mix(in srgb,var(--dark) 55%,transparent) 50%,color-mix(in srgb,var(--dark) 10%,transparent)),linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--dark) 85%,transparent))}
-.hero--right::before{background:linear-gradient(270deg,color-mix(in srgb,var(--dark) 86%,transparent),color-mix(in srgb,var(--dark) 55%,transparent) 50%,color-mix(in srgb,var(--dark) 10%,transparent)),linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--dark) 85%,transparent))}
-.hero .kicker{color:#fff;opacity:.85}
+.hero--left::before{background:linear-gradient(90deg,color-mix(in srgb,var(--dark) 78%,transparent),color-mix(in srgb,var(--dark) 40%,transparent) 50%,color-mix(in srgb,var(--dark) 6%,transparent)),linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--dark) 85%,transparent))}
+.hero--right::before{background:linear-gradient(270deg,color-mix(in srgb,var(--dark) 78%,transparent),color-mix(in srgb,var(--dark) 40%,transparent) 50%,color-mix(in srgb,var(--dark) 6%,transparent)),linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--dark) 85%,transparent))}
+.hero .kicker{color:#fff;opacity:1;text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 14px rgba(0,0,0,.5)}
+.hero h1{text-wrap:balance}
+/* side-aligned heroes have a narrow column: slightly smaller headline so it fits in 2-3 lines (08.12.2026) */
+.hero.hero--left h1,.hero.hero--right h1{font-size:clamp(38px,3.9vw,56px)}.hero .lead{text-wrap:pretty}
 .hero h1{font-size:clamp(40px,4.6vw,64px);max-width:20ch;margin-bottom:18px;text-shadow:0 2px 28px rgba(0,0,0,.3)}
 .hero .lead{margin:0;max-width:60ch;opacity:.94;text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .hero .btns{justify-content:center}
@@ -201,12 +205,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .rv__btns .g{width:18px;height:18px;margin-right:8px}
 @media (max-width:1000px){.rv__row--g{grid-template-columns:1fr}.rv__cards{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.rv__cards{grid-template-columns:1fr}.nav__bar{height:76px}.logo img{max-height:56px}}
+
+/* hero.shade "light" (07.12.2026): lighter overlay for photos the standard one makes too dark; text keeps a soft shadow */
+.hero--light::before{background:radial-gradient(ellipse 52% 40% at 50% 46%,color-mix(in srgb,var(--dark) 62%,transparent),transparent 80%),linear-gradient(180deg,color-mix(in srgb,var(--dark) 30%,transparent),color-mix(in srgb,var(--dark) 14%,transparent) 42%,color-mix(in srgb,var(--dark) 72%,transparent) 74%,color-mix(in srgb,var(--dark) 94%,transparent))}
+.hero--light h1,.hero--light p,.hero--light .facts{text-shadow:0 1px 3px rgba(0,0,0,.5),0 2px 18px rgba(0,0,0,.55)}
+
+/* busy photo behind the words: darken the photo itself (hero.shade "strong", 08.12.2026) */
+.hero--strong .hero__bg{filter:brightness(.68) saturate(.9)}
 </style></head><body id="top">
 <header class="nav"><div class="wrap nav__bar"><a class="logo" href="#top"><img src="img/Logo.jpg" alt="Space Like This" style="height:64px"></a><nav><a href="#services">Services</a><a href="#how">Guide price</a><a href="#work">Projects</a><a href="#about">About</a></nav><a class="btn btn--primary" href="#how">Get a guide price</a></div></header>
 <main><section class="hero"><img class="hero__bg" src="img/hero-wallpaper.jpg" alt="A cafe interior with Space Like This wallpaper, banquette seating and lighting" style="object-position:50% 50%">
   <div class="wrap hero__inner">
     <p class="kicker">Menai Bridge · Anglesey</p>
-    <h1>Made to measure curtains and blinds, with design help</h1>
+    <h1><span style="white-space:nowrap">Made-to-measure</span> curtains and blinds, fitted by us</h1>
     <p class="lead">Roman blinds, curtains and cushions in a huge range of fabrics, measured and fitted on site. Plus interior design for homes and businesses from Mandy and the Menai Bridge design studio.</p>
     <div class="btns"><a class="btn btn--primary" href="#how">Get a guide price</a><a class="btn btn--ghost" href="#services">See our services</a></div>
     
