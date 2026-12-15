@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#1f1f1f; --panel:#2a2a2a; --line:#3a3a3a; --text:#f2efe9; --soft:#bdb7ad; --faint:#a39d92;
-  --gold:#cba743; --gold-deep:#96743d; --cream:#e5e0d8;
+  --gold:#cba743; --gold-deep:#96743d; --cream:#e5e0d8; --warm:#2e2a22;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,6 +20,7 @@ body{font-family:"Jost",system-ui,sans-serif;color:var(--text);-webkit-font-smoo
   display:grid;grid-template-rows:auto 1fr auto;height:100dvh;overflow:hidden}
 a{color:var(--gold)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
 
 /* top bar */
 .top{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;position:relative}
@@ -32,10 +33,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stage{position:relative;overflow:hidden}
 .step{position:absolute;inset:0;overflow-y:auto;padding:48px 32px 32px;display:none}
 .step.on{display:flex;flex-direction:column}
-.inner{max-width:1040px;width:100%;margin:auto}
-.k{font-size:14px;color:var(--gold);font-weight:500;margin-bottom:12px}
+.inner{max-width:1080px;width:100%;margin:auto}
+.k{font-size:14px;color:var(--gold);font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:12px}
 h1{text-wrap:balance;font-weight:400;font-size:clamp(32px,5vw,60px);line-height:1.08;letter-spacing:-.015em;max-width:16ch}
-h2{text-wrap:balance;font-weight:400;font-size:clamp(26px,3.6vw,44px);line-height:1.12;letter-spacing:-.01em;max-width:22ch}
+h2{text-wrap:balance;font-weight:400;font-size:clamp(26px,3.4vw,42px);line-height:1.12;letter-spacing:-.01em;max-width:24ch}
 .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--soft);max-width:60ch;margin-top:16px}
 p{line-height:1.55}
 .small{font-size:14px;color:var(--faint);line-height:1.5}
@@ -47,56 +48,69 @@ p{line-height:1.55}
 .step.on .r:nth-child(6){animation-delay:.2s}.step.on .r:nth-child(7){animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
+/* logo tiles */
+.lg{width:48px;height:48px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.lg svg{width:26px;height:26px;display:block}
+.lg.zoom svg{width:40px;height:40px}
+.lg.erica{background:none}
+.lg.erica svg{width:48px;height:48px}
+.lg.sm{width:32px;height:32px;border-radius:8px}
+.lg.sm svg{width:18px;height:18px}
+.lg.sm.zoom svg{width:28px;height:28px}
+.lg.sm.erica svg{width:32px;height:32px}
+.lg.glyph{background:var(--warm)}
+.lg.glyph svg{stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
 /* cover */
 .cover{display:grid;align-content:center;min-height:100%}
-.cover .logo{width:min(320px,60vw);margin-bottom:48px}
+.apps{display:flex;flex-wrap:wrap;gap:24px;margin-top:40px;list-style:none}
+.apps li{display:grid;justify-items:center;gap:8px;font-size:13px;color:var(--faint)}
+.step.on .apps li{animation:pop .45s var(--ease) both}
+.step.on .apps li:nth-child(2){animation-delay:.06s}.step.on .apps li:nth-child(3){animation-delay:.12s}
+.step.on .apps li:nth-child(4){animation-delay:.18s}.step.on .apps li:nth-child(5){animation-delay:.24s}
+.step.on .apps li:nth-child(6){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
 .cover .who{margin-top:32px;font-size:15px;color:var(--faint)}
 .start{margin-top:32px;display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#1f1f1f;font-weight:500;
   padding:12px 24px;border-radius:999px;transition:transform .2s var(--ease),background .2s}
 .start:hover{background:#d8b654;transform:translateY(-2px)}
 
-/* points list */
-.points{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.points div{border-top:1px solid var(--line);padding-top:16px}
-.points b{display:block;font-weight:500;font-size:18px;margin-bottom:8px}
-.points p{color:var(--soft);font-size:16px}
-
-/* brain diagram */
-.brain{margin-top:48px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
-.brain .box{background:var(--panel);border-radius:12px;padding:24px}
-.brain .box h3{font-weight:500;font-size:16px;color:var(--gold);margin-bottom:12px}
-.brain ul{list-style:none;display:grid;gap:8px;color:var(--soft);font-size:15px}
-.brain .mid{text-align:center}
-.brain .mid span{display:block;font-size:22px;font-weight:500}
-.brain .arrow{width:80px;height:2px;background:var(--gold-deep);margin:12px auto;position:relative}
-.brain .arrow:after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:var(--gold-deep);border-right:0}
+/* flow */
+.flow{margin-top:48px;display:grid;grid-template-columns:repeat(5,1fr);position:relative;list-style:none}
+.flow:before{content:"";position:absolute;left:10%;right:10%;top:27px;height:2px;background:var(--line)}
+.flow .fill{position:absolute;left:10%;top:27px;height:2px;background:var(--gold);width:0}
+.step.on .flow .fill{animation:fill 2s .3s var(--ease) forwards}
+@keyframes fill{to{width:80%}}
+.flow li{text-align:center;padding:0 8px;position:relative}
+.flow .node{width:56px;height:56px;margin:0 auto 16px;border-radius:16px;padding:2px;background:var(--line);position:relative;z-index:1;display:grid;place-items:center}
+.step.on .flow .node{animation:lit .3s var(--ease) forwards}
+.step.on .flow li:nth-child(2) .node{animation-delay:.3s}.step.on .flow li:nth-child(3) .node{animation-delay:.8s}
+.step.on .flow li:nth-child(4) .node{animation-delay:1.3s}.step.on .flow li:nth-child(5) .node{animation-delay:1.8s}
+.step.on .flow li:nth-child(6) .node{animation-delay:2.3s}
+@keyframes lit{to{background:var(--gold)}}
+.flow .node .lg{width:52px;height:52px;border-radius:14px}
+.flow .node .lg.erica svg{width:52px;height:52px}
+.pair{display:flex;justify-content:center;gap:4px}
+.pair svg{width:20px!important;height:20px!important}
+.flow b{display:block;font-weight:500;font-size:17px;margin-bottom:8px}
+.flow p{font-size:14px;color:var(--soft);line-height:1.45}
+.flow em{font-style:normal;color:var(--cream)}
+.makes{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.makes li{font-size:14px;color:var(--cream);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.later{margin-top:16px;font-size:14px;color:var(--faint);display:flex;align-items:center;gap:12px}
 
 /* people */
-.people{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.people{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .person{background:var(--panel);border-radius:12px;padding:24px}
 .person .nm{font-size:22px;font-weight:500}
 .person .rl{font-size:14px;color:var(--gold);margin:4px 0 16px}
 .person ul{list-style:none;display:grid;gap:12px}
 .person li{color:var(--soft);font-size:15px;line-height:1.45;padding-left:16px;position:relative}
 .person li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold-deep)}
-
-/* flow */
-.flow{margin-top:48px;display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative;list-style:none}
-.flow:before{content:"";position:absolute;left:8.33%;right:8.33%;top:23px;height:2px;background:var(--line)}
-.flow .fill{position:absolute;left:8.33%;top:23px;height:2px;background:var(--gold);width:0}
-.step.on .flow .fill{animation:fill 2.4s .3s var(--ease) forwards}
-@keyframes fill{to{width:83.34%}}
-.flow li{text-align:center;padding:0 8px;position:relative}
-.flow .dot{width:48px;height:48px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--bg);
-  border:2px solid var(--line);font-weight:500;font-size:16px;position:relative;z-index:1}
-.step.on .flow .dot{animation:lit .3s var(--ease) forwards}
-.step.on .flow li:nth-child(2) .dot{animation-delay:.3s}.step.on .flow li:nth-child(3) .dot{animation-delay:.75s}
-.step.on .flow li:nth-child(4) .dot{animation-delay:1.2s}.step.on .flow li:nth-child(5) .dot{animation-delay:1.65s}
-.step.on .flow li:nth-child(6) .dot{animation-delay:2.1s}.step.on .flow li:nth-child(7) .dot{animation-delay:2.55s}
-@keyframes lit{to{border-color:var(--gold);color:var(--gold)}}
-.flow b{display:block;font-weight:500;font-size:17px;margin-bottom:8px}
-.flow p{font-size:14px;color:var(--soft);line-height:1.45}
-.flow em{font-style:normal;color:var(--cream)}
+.rules{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.rule{border-left:2px solid var(--gold);padding:4px 0 4px 16px}
+.rule b{display:block;font-weight:500;font-size:16px;margin-bottom:4px}
+.rule p{color:var(--soft);font-size:14px;line-height:1.45}
 
 /* example chat */
 .chatwrap{margin-top:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
@@ -104,93 +118,75 @@ p{line-height:1.55}
 .tag{position:absolute;top:-12px;left:24px;background:var(--gold);color:#1f1f1f;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
 .msg{margin-top:16px;font-size:15px;line-height:1.5}
 .msg:first-of-type{margin-top:8px}
-.msg .w{display:block;font-size:13px;color:var(--faint);margin-bottom:4px}
+.msg .w{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--faint);margin-bottom:4px}
+.msg .w svg{width:14px;height:14px}
 .msg.h{color:var(--cream)}
-.msg.h .t{display:inline-block;background:#2e2a22;border-radius:8px;padding:8px 12px}
+.msg.h .t{display:inline-block;background:var(--warm);border-radius:8px;padding:8px 12px}
 .msg.c .t{color:var(--soft)}
 .side h3{font-weight:500;font-size:18px;margin-bottom:12px}
 .side ul{list-style:none;display:grid;gap:12px;color:var(--soft);font-size:15px;line-height:1.45}
 .side li{padding-left:16px;position:relative}
 .side li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold-deep)}
 
-/* makes */
-.makes{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;list-style:none}
-.makes li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
-.makes .n{color:var(--gold);font-weight:500;font-variant-numeric:tabular-nums}
-.makes b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
-.makes p{color:var(--soft);font-size:15px}
-
-/* rules */
-.rules{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.rule{border-left:2px solid var(--gold);padding:4px 0 4px 24px}
-.rule b{display:block;font-weight:500;font-size:19px;margin-bottom:8px}
-.rule p{color:var(--soft);font-size:15px}
-
-/* drive tree */
-.drive{margin-top:48px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
-.tree{background:var(--panel);border-radius:12px;padding:24px;font-size:16px}
-.tree .root{font-weight:500;display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.tree ul{list-style:none;display:grid;gap:4px;margin-left:12px;border-left:1px solid var(--line);padding-left:20px}
-.tree li{padding:8px 0}
-.tree li b{font-weight:500;display:block}
+/* cards with a logo header */
+.two{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.card{background:var(--panel);border-radius:12px;padding:24px}
+.card .hd{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.card .hd b{display:block;font-weight:500;font-size:19px}
+.card .hd span{display:block;font-size:14px;color:var(--gold)}
+.tree{font-size:15px}
+.tree .root{font-weight:500;display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.tree ul{list-style:none;display:grid;margin-left:9px;border-left:1px solid var(--line);padding-left:20px}
+.tree li{padding:6px 0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.tree li b{font-weight:500}
 .tree li span{color:var(--soft);font-size:14px}
 .fold{width:20px;height:16px;background:var(--gold-deep);border-radius:2px 4px 4px 4px;position:relative;flex:none}
 .fold:before{content:"";position:absolute;top:-3px;left:0;width:9px;height:4px;background:var(--gold-deep);border-radius:2px 2px 0 0}
-.access h3{font-weight:500;font-size:18px;margin-bottom:12px}
-.access table{width:100%;border-collapse:collapse;font-size:15px}
-.access td{padding:12px 0;border-top:1px solid var(--line);vertical-align:top}
-.access td:last-child{color:var(--soft);text-align:right}
-.ask{margin-top:24px;background:#2e2a22;border-radius:12px;padding:16px 24px;font-size:15px;line-height:1.5;color:var(--cream)}
+.card .note{margin-top:16px;font-size:14px;color:var(--soft);line-height:1.5}
+.ask{margin-top:16px;background:var(--warm);border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.5;color:var(--cream)}
 .ask b{color:var(--gold);font-weight:500}
-
-/* team */
-.team{margin-top:32px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
-.how{list-style:none;counter-reset:s;display:grid;gap:16px}
-.how li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;font-size:16px;line-height:1.5;color:var(--soft)}
+.how{list-style:none;counter-reset:s;display:grid;gap:12px}
+.how li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;font-size:15px;line-height:1.5;color:var(--soft)}
 .how li:before{content:counter(s);width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);
   display:grid;place-items:center;font-size:14px;font-weight:500}
 .how b{color:var(--text);font-weight:500}
-.link{display:inline-block;margin-top:4px;word-break:break-all}
-.price{background:var(--panel);border-radius:12px;padding:24px}
-.price h3{font-weight:500;font-size:16px;color:var(--gold);margin-bottom:12px}
-.price table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
-.price th{font-weight:400;color:var(--faint);text-align:right;font-size:13px;padding-bottom:8px}
-.price th:first-child{text-align:left}
-.price td{padding:12px 0;border-top:1px solid var(--line);text-align:right}
-.price td:first-child{text-align:left}
-.price td small{display:block;color:var(--faint);font-size:13px}
-.price .note{margin-top:16px;font-size:13px;color:var(--faint);line-height:1.5}
+.link{word-break:break-all}
 
-/* week checklists */
-.week{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
-.col{background:var(--panel);border-radius:12px;padding:24px}
-.col .nm{font-size:20px;font-weight:500;margin-bottom:16px}
-.col ul{list-style:none;display:grid;gap:16px}
-.col li{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:15px;line-height:1.45;color:var(--soft)}
-.col li:before{content:"";width:16px;height:16px;border:1.5px solid var(--gold-deep);border-radius:4px;margin-top:3px}
-.col li b{color:var(--text);font-weight:500}
+/* erica */
+.egrid{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ec{background:var(--panel);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.ec .hd{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.ec .hd b{font-weight:500;font-size:17px;line-height:1.3}
+.ec p{font-size:14px;color:var(--soft);line-height:1.5}
+.ec .path{color:var(--cream)}
+.ec .go{font-size:14px;margin-top:auto;padding-top:4px}
+.when{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;align-self:flex-start}
+.when.now{background:var(--gold);color:#1f1f1f}
+.when.after{border:1px solid var(--line);color:var(--faint)}
+.ec ul{list-style:none;display:grid;gap:4px;font-size:14px;color:var(--soft);line-height:1.45}
+.ec li{padding-left:14px;position:relative}
+.ec li:before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--gold-deep)}
 
-/* call timeline */
-.timeline{margin-top:48px;list-style:none;display:grid;gap:0;max-width:760px}
-.timeline li{display:grid;grid-template-columns:96px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--line)}
-.timeline .t{color:var(--gold);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
-.timeline b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
-.timeline p{color:var(--soft);font-size:15px}
-
-/* sessions */
-.sessions{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none}
-.sessions li{border-top:2px solid var(--line);padding-top:16px}
-.sessions li:first-child{border-top-color:var(--gold)}
-.sessions .when{font-size:13px;color:var(--gold);margin-bottom:8px}
-.sessions b{display:block;font-weight:500;font-size:18px;margin-bottom:8px}
-.sessions p{color:var(--soft);font-size:15px}
-
-/* agree */
-.agree{margin-top:48px;list-style:none;display:grid;gap:0;max-width:820px}
-.agree li{display:grid;grid-template-columns:1fr auto;gap:24px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
-.agree b{font-weight:500;font-size:18px}
-.agree span{color:var(--soft);font-size:15px;text-align:right}
-.agree p{grid-column:1/-1;color:var(--soft);font-size:15px;margin-top:-8px}
+/* next week */
+.nextwk{margin-top:32px;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start}
+.nextwk h3{font-weight:500;font-size:16px;color:var(--gold);margin-bottom:8px}
+.timeline{list-style:none;display:grid}
+.timeline li{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.timeline .t{color:var(--gold);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.timeline b{display:block;font-weight:500;font-size:16px;margin-bottom:2px}
+.timeline p{color:var(--soft);font-size:14px;line-height:1.45}
+.sessions{list-style:none;display:grid}
+.sessions li{padding:12px 0 12px 16px;border-top:1px solid var(--line);position:relative}
+.sessions li:before{content:"";position:absolute;left:0;top:20px;width:6px;height:6px;border-radius:50%;background:var(--gold-deep)}
+.sessions .wn{font-size:13px;color:var(--gold)}
+.sessions b{display:block;font-weight:500;font-size:16px}
+.sessions p{color:var(--soft);font-size:14px;line-height:1.45}
+.agree{margin-top:32px}
+.agree h3{font-weight:500;font-size:16px;color:var(--gold);margin-bottom:12px}
+.agree ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.agree li{background:var(--warm);border-radius:12px;padding:16px 24px}
+.agree b{display:block;font-weight:500;font-size:16px}
+.agree span{font-size:14px;color:var(--soft)}
 
 /* bottom nav */
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 32px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
@@ -206,30 +202,30 @@ p{line-height:1.55}
 .btn[disabled]{opacity:.3;pointer-events:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 
+@media (max-width:960px){
+  .egrid{grid-template-columns:1fr 1fr}
+  .rules{grid-template-columns:1fr 1fr}
+}
 @media (max-width:860px){
   .top{padding:12px 16px}.top img{height:32px}
   .step{padding:32px 16px 24px}
-  .points,.people,.week,.rules,.makes,.chatwrap,.drive,.team{grid-template-columns:1fr;gap:16px}
-  .points,.people,.week,.rules,.makes,.drive,.team{margin-top:32px}
-  .chatwrap,.drive,.team{gap:32px}
-  .brain{grid-template-columns:1fr;margin-top:32px}
-  .brain .arrow{width:2px;height:32px}
-  .brain .arrow:after{right:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top-color:var(--gold-deep);border-bottom:0}
+  .people,.chatwrap,.two,.nextwk,.egrid,.agree ul{grid-template-columns:1fr;gap:16px}
+  .people,.two,.egrid{margin-top:24px}
+  .chatwrap,.nextwk{gap:32px}
+  .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 16px;max-width:320px}
   .flow{grid-template-columns:1fr;margin-top:32px}
-  .flow:before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto}
-  .flow .fill{left:23px;top:24px;width:2px!important;height:0}
-  .step.on .flow .fill{animation:fillv 2.4s .3s var(--ease) forwards}
-  .flow li{display:grid;grid-template-columns:48px 1fr;gap:16px;text-align:left;padding:0 0 24px}
-  .flow .dot{margin:0}
-  .sessions{grid-template-columns:1fr 1fr;gap:24px 16px}
-  .timeline li{grid-template-columns:72px 1fr;gap:16px}
-  .agree li{grid-template-columns:1fr;gap:4px}.agree span{text-align:left}.agree p{margin-top:4px}
+  .flow:before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto}
+  .flow .fill{left:27px;top:28px;width:2px!important;height:0}
+  .step.on .flow .fill{animation:fillv 2s .3s var(--ease) forwards}
+  .flow li{display:grid;grid-template-columns:56px 1fr;gap:16px;text-align:left;padding:0 0 24px}
+  .flow .node{margin:0}
+  .makes{margin-top:24px}
   .nav{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
   .nav .by{display:none}
   .btns{width:100%;justify-content:space-between}
   .btn{flex:1;text-align:center}
 }
-@keyframes fillv{to{height:calc(100% - 72px)}}
+@keyframes fillv{to{height:calc(100% - 80px)}}
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
 }
@@ -237,9 +233,11 @@ p{line-height:1.55}
 </head>
 <body>
 
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><symbol id="i-claude" viewBox="0 0 24 24"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol><symbol id="i-gmail" viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path fill="#FF0069" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-meta" viewBox="0 0 24 24"><path fill="#0467DF" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></symbol><symbol id="i-shopify" viewBox="0 0 24 24"><path fill="#7AB55C" d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-zoom" viewBox="0 0 24 24"><path fill="#0B5CFF" d="M5.033 14.649H.743a.74.74 0 0 1-.686-.458.74.74 0 0 1 .16-.808L3.19 10.41H1.06A1.06 1.06 0 0 1 0 9.35h3.957c.301 0 .57.18.686.458a.74.74 0 0 1-.161.808L1.51 13.59h2.464c.585 0 1.06.475 1.06 1.06zM24 11.338c0-1.14-.927-2.066-2.066-2.066-.61 0-1.158.265-1.537.686a2.061 2.061 0 0 0-1.536-.686c-1.14 0-2.066.926-2.066 2.066v3.311a1.06 1.06 0 0 0 1.06-1.06v-2.251a1.004 1.004 0 0 1 2.013 0v2.251c0 .586.474 1.06 1.06 1.06v-3.311a1.004 1.004 0 0 1 2.012 0v2.251c0 .586.475 1.06 1.06 1.06zM16.265 12a2.728 2.728 0 1 1-5.457 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0zm-4.82 0a2.728 2.728 0 1 1-5.458 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0z"/></symbol><symbol id="i-drive" viewBox="0 0 24 24"><path fill="#F4B400" d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574z"/><path fill="#0F9D58" d="M7.25 3.215a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214z"/><path fill="#4285F4" d="M9.509 15.868l-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></symbol><symbol id="i-erica" viewBox="0 0 64 64"><defs><linearGradient id="ericag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3245A"/><stop offset="1" stop-color="#6E1236"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#ericag)"/><g transform="translate(13.6 5.2) scale(.62)"><path d="M32 3 C44 14 52 30 52 48 C52 66 43 78 32 78 C27.8 78 24 76.8 20.8 74.6 L9 80 L13 68.6 C11.2 63.6 12 56 12 48 C12 30 20 14 32 3 Z" fill="#fff"/><circle cx="23" cy="52" r="3.9" fill="#8A1C46"/><circle cx="32" cy="52" r="3.9" fill="#8A1C46"/><circle cx="41" cy="52" r="3.9" fill="#8A1C46"/></g></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2l1.3-2h8l1.3 2h2.2A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.8" r="3.6"/></symbol><symbol id="i-tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.3 2.9 2.9 5.5-5.9"/></symbol></svg>
+
 <header class="top">
   <img src="logo.png" alt="LaserHQ" width="438" height="227">
-  <span class="count" aria-live="polite"><span id="n">1</span> of <span id="t">13</span></span>
+  <span class="count" aria-live="polite"><span id="n">1</span> of <span id="t">7</span></span>
   <div class="bar"><i id="bar"></i></div>
 </header>
 
@@ -249,33 +247,39 @@ p{line-height:1.55}
 <section class="step" data-title="Start">
   <div class="inner cover">
     <h1 class="r">Your social media, made in the clinic with Claude.</h1>
-    <p class="lead r">How it works, who does what, and what happens over the next two weeks.</p>
+    <p class="lead r">How it works, who does what, what we need from Vic for Erica, and what happens over the next two weeks.</p>
+    <ul class="apps r" aria-label="The tools involved">
+      <li><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-claude"/></svg></span>Claude</li>
+      <li><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-drive"/></svg></span>Google Drive</li>
+      <li><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg></span>Instagram</li>
+      <li><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg></span>Facebook</li>
+      <li><span class="lg zoom"><svg aria-hidden="true" focusable="false"><use href="#i-zoom"/></svg></span>Zoom</li>
+      <li><span class="lg erica"><svg aria-hidden="true" focusable="false"><use href="#i-erica"/></svg></span>Erica</li>
+    </ul>
     <p class="who r">For Helen, Vic and Harriet · December 2026</p>
     <div class="r"><button class="start" data-go="next">Start the walk-through <span aria-hidden="true">→</span></button></div>
   </div>
 </section>
 
-<!-- 2 what it is -->
-<section class="step" data-title="What it is">
+<!-- 2 how it works -->
+<section class="step" data-title="How it works">
   <div class="inner">
-    <p class="k r">What it is</p>
-    <h2 class="r">Claude, set up for LaserHQ, on Harriet's Mac.</h2>
-    <div class="brain r">
-      <div class="box">
-        <h3>LaserHQ's brain</h3>
-        <ul><li>Who we are and who we're for</li><li>Treatments and prices</li><li>How we sound</li><li>Rules, consent and small print</li><li>What's on through the year</li></ul>
-      </div>
-      <div class="mid"><div class="arrow"></div><span>Claude</span><div class="arrow"></div></div>
-      <div class="box">
-        <h3>What comes out</h3>
-        <ul><li>Reels, TikToks and Shorts</li><li>Post graphics and carousels</li><li>Captions and hashtags</li><li>A plan for the week or month</li></ul>
-      </div>
-    </div>
-    <div class="points r">
-      <div><b>It knows the business</b><p>Everything it writes starts from LaserHQ's own facts, prices and voice.</p></div>
-      <div><b>Plain English</b><p>Harriet asks for what she wants, in her own words. No Canva, CapCut or code.</p></div>
-      <div><b>It's all yours</b><p>LaserHQ's Claude account, Google Drive and Mac. Nothing runs through Tomoni.</p></div>
-    </div>
+    <p class="k r">How it works</p>
+    <h2 class="r">From a phone clip to a finished post.</h2>
+    <p class="lead r">Claude is set up with LaserHQ's own treatments, prices, voice and rules, so everything it makes starts from the business. Harriet asks in plain English. No Canva, CapCut or code.</p>
+    <ol class="flow r">
+      <span class="fill" aria-hidden="true"></span>
+      <li><span class="node"><span class="lg glyph"><svg aria-hidden="true" focusable="false"><use href="#i-camera"/></svg></span></span><div><b>Film</b><p>Upright, HDR off, short clips of 3 to 8 seconds.</p></div></li>
+      <li><span class="node"><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-drive"/></svg></span></span><div><b>Drop</b><p>Into <em>Raw footage</em> in the Shared Drive.</p></div></li>
+      <li><span class="node"><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-claude"/></svg></span></span><div><b>Ask Claude</b><p>It edits, subtitles, adds the logo and writes the caption.</p></div></li>
+      <li><span class="node"><span class="lg glyph"><svg aria-hidden="true" focusable="false"><use href="#i-tick"/></svg></span></span><div><b>Harriet approves</b><p>She checks it against the rules and says yes.</p></div></li>
+      <li><span class="node"><span class="lg pair"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg></span></span><div><b>Post</b><p>Harriet posts it, then moves it to <em>Posted</em>.</p></div></li>
+    </ol>
+    <ul class="makes r" aria-label="What it can make">
+      <li>Reels, TikToks and Shorts</li><li>Graphics and carousels</li><li>Captions in the LaserHQ voice</li>
+      <li>A plan for the week or month</li><li>What other clinics are advertising</li><li>Trends from the last 30 days</li>
+    </ul>
+    <p class="later r"><span class="lg sm"><svg aria-hidden="true" focusable="false"><use href="#i-meta"/></svg></span>Posting is by hand for now. Once Meta access is sorted, posts can go out automatically.</p>
   </div>
 </section>
 
@@ -283,36 +287,25 @@ p{line-height:1.55}
 <section class="step" data-title="Who does what">
   <div class="inner">
     <p class="k r">Who does what</p>
-    <h2 class="r">Harriet makes it. Helen or Vic says yes.</h2>
+    <h2 class="r">Harriet makes the posts and approves them.</h2>
     <div class="people r">
-      <div class="person"><div class="nm">Harriet</div><div class="rl">Makes the posts</div>
-        <ul><li>Films clips, or collects them from the team</li><li>Asks Claude for the Reel, graphic or caption</li><li>Checks it and sends it for approval</li><li>Posts it by hand once it's approved</li></ul></div>
-      <div class="person"><div class="nm">Helen and Vic</div><div class="rl">Approve, and own the account</div>
-        <ul><li>Say yes before anything goes out</li><li>Helen owns the Claude account and the bill</li><li>Drop any clips they film into Raw footage</li></ul></div>
+      <div class="person"><div class="nm">Harriet</div><div class="rl">Makes and approves the posts</div>
+        <ul><li>Films clips, or collects them from the team</li><li>Asks Claude for the Reel, graphic or caption</li><li>Checks it against the rules and approves it</li><li>Posts it, then moves it to Posted</li></ul></div>
+      <div class="person"><div class="nm">Helen and Vic</div><div class="rl">Own the accounts</div>
+        <ul><li>Helen owns Claude Team and the bill</li><li>Vic sets up what Erica needs (slide 6)</li><li>Drop any clips they film into Raw footage</li></ul></div>
       <div class="person"><div class="nm">Tom</div><div class="rl">Sets it up and supports it</div>
         <ul><li>Installs everything on Harriet's Mac</li><li>Trains Harriet over four short sessions</li><li>Keeps the tools up to date and fixes problems</li></ul></div>
+    </div>
+    <div class="rules r" aria-label="The rules">
+      <div class="rule"><b>Consent</b><p>No client's face, body, before-and-after or story without their separate written consent. Claude asks every time.</p></div>
+      <div class="rule"><b>Privacy</b><p>Never paste a client's contact details, health details or medical questionnaire into Claude.</p></div>
+      <div class="rule"><b>Approval</b><p>Nothing is posted until Harriet has checked it and said yes.</p></div>
+      <div class="rule"><b>Facts</b><p>Claude only uses what's in the brain. If it isn't sure of a price or result, it asks.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 4 flow -->
-<section class="step" data-title="How a post gets made">
-  <div class="inner">
-    <p class="k r">How a post gets made</p>
-    <h2 class="r">From a phone clip to a finished post.</h2>
-    <ol class="flow r">
-      <span class="fill" aria-hidden="true"></span>
-      <li><span class="dot">1</span><div><b>Film</b><p>Upright, HDR off, short clips of 3 to 8 seconds.</p></div></li>
-      <li><span class="dot">2</span><div><b>Drop</b><p>Into <em>Raw footage</em> in the Shared Drive.</p></div></li>
-      <li><span class="dot">3</span><div><b>Ask</b><p>Harriet tells Claude what she wants, in plain words.</p></div></li>
-      <li><span class="dot">4</span><div><b>Claude makes it</b><p>Edits, subtitles, logo, caption. Checks its own work.</p></div></li>
-      <li><span class="dot">5</span><div><b>Approve</b><p>Harriet checks it. Helen or Vic says yes.</p></div></li>
-      <li><span class="dot">6</span><div><b>Post</b><p>Harriet posts it, then moves it to <em>Posted</em>.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 5 example -->
+<!-- 4 example -->
 <section class="step" data-title="What it looks like">
   <div class="inner">
     <p class="k r">What it looks like</p>
@@ -321,9 +314,9 @@ p{line-height:1.55}
       <div class="chat" aria-label="Example conversation">
         <span class="tag">Example</span>
         <div class="msg h"><span class="w">Harriet</span><span class="t">Make a Reel from the clips in Raw footage called patch-test. Put the key points as captions.</span></div>
-        <div class="msg c"><span class="w">Claude</span><span class="t">I've found 4 clips. Plan: open on the patch test close-up, three short captions, subtitles on, logo in the corner, booking details at the end. About 25 seconds. Shall I go ahead?</span></div>
+        <div class="msg c"><span class="w"><svg aria-hidden="true" focusable="false"><use href="#i-claude"/></svg>Claude</span><span class="t">I've found 4 clips. Plan: open on the patch test close-up, three short captions, subtitles on, logo in the corner, booking details at the end. About 25 seconds. Shall I go ahead?</span></div>
         <div class="msg h"><span class="w">Harriet</span><span class="t">Yes please</span></div>
-        <div class="msg c"><span class="w">Claude</span><span class="t">Done. I've checked every frame: text clear of faces, logo visible. The video's open for you to watch, and the caption's saved with 4 hashtags. Any changes?</span></div>
+        <div class="msg c"><span class="w"><svg aria-hidden="true" focusable="false"><use href="#i-claude"/></svg>Claude</span><span class="t">Done. I've checked every frame: text clear of faces, logo visible. The video's open for you to watch, and the caption's saved with 4 hashtags. Any changes?</span></div>
         <div class="msg h"><span class="w">Harriet</span><span class="t">Make the text bigger.</span></div>
       </div>
       <div class="side">
@@ -340,153 +333,124 @@ p{line-height:1.55}
   </div>
 </section>
 
-<!-- 6 what it makes -->
-<section class="step" data-title="What it can make">
-  <div class="inner">
-    <p class="k r">What it can make</p>
-    <h2 class="r">One place for the whole month's content.</h2>
-    <ul class="makes r">
-      <li><span class="n">01</span><div><b>Reels, TikToks and Shorts</b><p>From the team's phone clips: cut, subtitled, branded, with music.</p></div></li>
-      <li><span class="n">02</span><div><b>Graphics and carousels</b><p>In LaserHQ's colours, font and logo, ready for Instagram and Facebook.</p></div></li>
-      <li><span class="n">03</span><div><b>Captions that sound like you</b><p>Written in the LaserHQ voice and checked so they don't read as AI.</p></div></li>
-      <li><span class="n">04</span><div><b>Plans for the week or month</b><p>Built around what's on: offers, seasons and treatments.</p></div></li>
-      <li><span class="n">05</span><div><b>What other clinics are running</b><p>A look at competitors' Facebook and Instagram ads.</p></div></li>
-      <li><span class="n">06</span><div><b>What people are talking about</b><p>Trends and questions from the last 30 days, for post ideas.</p></div></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 7 rules -->
-<section class="step" data-title="The rules">
-  <div class="inner">
-    <p class="k r">The rules</p>
-    <h2 class="r">Four things that never bend.</h2>
-    <div class="rules r">
-      <div class="rule"><b>Consent</b><p>No client's face, body, before-and-after or story goes out without their separate written consent for social media. Claude asks every time.</p></div>
-      <div class="rule"><b>Privacy</b><p>Never paste a client's contact details, health details or medical questionnaire into Claude.</p></div>
-      <div class="rule"><b>Approval</b><p>Nothing is posted until Helen or Vic has said yes.</p></div>
-      <div class="rule"><b>Facts</b><p>Claude only uses what's in the brain. If it isn't sure of a price, offer or result, it asks.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 shared drive -->
-<section class="step" data-title="The Shared Drive">
-  <div class="inner">
-    <p class="k r">The Shared Drive</p>
-    <h2 class="r">One shared folder for every clip and post.</h2>
-    <div class="drive r">
-      <div class="tree">
-        <div class="root"><span class="fold"></span>LaserHQ Marketing</div>
-        <ul>
-          <li><b>Set-up</b><span>The install kit. Tom looks after this.</span></li>
-          <li><b>Raw footage</b><span>Everyone drops their phone clips here.</span></li>
-          <li><b>Ready to post</b><span>Finished posts with their captions, waiting to go out.</span></li>
-          <li><b>Posted</b><span>Moved here once they're live.</span></li>
-        </ul>
-      </div>
-      <div class="access">
-        <h3>Who has access</h3>
-        <table>
-          <tr><td>Harriet</td><td>Content manager</td></tr>
-          <tr><td>Helen</td><td>Manager</td></tr>
-          <tr><td>Vic</td><td>Content manager</td></tr>
-          <tr><td>tom@laserhq.co.uk</td><td>Manager</td></tr>
-        </table>
-        <div class="ask"><b>To agree today:</b> who creates it. Either Tom sets it up from tom@laserhq.co.uk, or Harriet does and adds Tom as Manager.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 9 claude team -->
-<section class="step" data-title="Claude Team">
-  <div class="inner">
-    <p class="k r">Claude Team</p>
-    <h2 class="r">Helen sets up the account. Everyone gets a seat.</h2>
-    <div class="team r">
-      <ol class="how">
-        <li><div><b>Helen signs up</b> with her LaserHQ email and pays with the LaserHQ card.<br><a class="link" href="https://claude.ai/upgrade?initialPlanType=team" target="_blank" rel="noopener">claude.ai/upgrade?initialPlanType=team</a></div></li>
-        <li><div><b>Four seats:</b> Helen, Vic, Harriet and Tom (tom@laserhq.co.uk). Every seat includes Claude Code.</div></li>
-        <li><div><b>Invite everyone</b> from Organization settings › Members › Add member, using their LaserHQ email. Make Tom an Admin.</div></li>
-        <li><div><b>Everyone accepts</b> the email invite. Invites run out after 21 days.</div></li>
-        <li><div><b>Already got Claude</b> on your LaserHQ email? Tell Tom before you accept.</div></li>
-      </ol>
-      <div class="price">
-        <h3>What it costs (per person, per month)</h3>
-        <table>
-          <tr><th>Seat</th><th>Paid yearly</th><th>Paid monthly</th></tr>
-          <tr><td>Standard<small>Right for all four to start</small></td><td>$20</td><td>$25</td></tr>
-          <tr><td>Premium<small>5 times more use, if Harriet needs it</small></td><td>$100</td><td>$125</td></tr>
-        </table>
-        <p class="note">Four Standard seats: $80 a month paid yearly, or $100 paid monthly. US dollar prices from claude.com/pricing, checked 15 December 2026, before any tax. A seat can be moved up to Premium later.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 10 this week -->
-<section class="step" data-title="This week">
+<!-- 5 set-up this week -->
+<section class="step" data-title="Set-up this week">
   <div class="inner">
     <p class="k r">This week</p>
-    <h2 class="r">Get everything ready before the call.</h2>
-    <div class="week r">
-      <div class="col"><div class="nm">Helen</div>
-        <ul><li><span>Set up <b>Claude Team</b> and invite Vic, Harriet and Tom</span></li><li><span>Make Tom an Admin</span></li></ul></div>
-      <div class="col"><div class="nm">Harriet</div>
-        <ul>
-          <li><span>Accept the <b>Claude invite</b></span></li>
-          <li><span>Install <b>Google Drive for desktop</b> and sign in with your LaserHQ account: <a href="https://www.google.com/drive/download/" target="_blank" rel="noopener">google.com/drive/download</a></span></li>
-          <li><span>Check the <b>LaserHQ Marketing</b> Shared Drive is there, with Tom on it</span></li>
-          <li><span>Put all the <b>raw footage</b> into Raw footage</span></li>
-          <li><span>Install <b>Zoom</b> on your Mac</span></li>
-          <li><span>Tell Tom your <b>macOS version</b> (Apple menu › About This Mac)</span></li>
-        </ul></div>
-      <div class="col"><div class="nm">Vic and Tom</div>
-        <ul><li><span>Vic: accept the <b>Claude invite</b></span></li><li><span>Tom: put the install kit in <b>Set-up</b></span></li><li><span>Tom: send the Zoom link</span></li></ul></div>
+    <h2 class="r">Two things to set up before the call.</h2>
+    <div class="two r">
+      <div class="card">
+        <div class="hd"><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-drive"/></svg></span><div><b>The Shared Drive</b><span>Harriet</span></div></div>
+        <div class="tree">
+          <div class="root"><span class="fold"></span>LaserHQ Marketing</div>
+          <ul>
+            <li><b>Set-up</b><span>The install kit. Tom looks after it.</span></li>
+            <li><b>Raw footage</b><span>Everyone's phone clips. Harriet adds what she has.</span></li>
+            <li><b>Ready to post</b><span>Finished posts and captions.</span></li>
+            <li><b>Posted</b><span>Moved here once they're live.</span></li>
+          </ul>
+        </div>
+        <p class="note">Add Helen and Vic, and tom@laserhq.co.uk as Manager. Harriet installs Google Drive for desktop and signs in with her LaserHQ account: <a href="https://www.google.com/drive/download/" target="_blank" rel="noopener">google.com/drive/download</a></p>
+        <div class="ask"><b>To agree:</b> who creates it. Harriet, or Tom from tom@laserhq.co.uk.</div>
+      </div>
+      <div class="card">
+        <div class="hd"><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-claude"/></svg></span><div><b>Claude Team</b><span>Helen</span></div></div>
+        <ol class="how">
+          <li><div><b>Sign up</b> with your LaserHQ email and the LaserHQ card:<br><a class="link" href="https://claude.ai/upgrade?initialPlanType=team" target="_blank" rel="noopener">claude.ai/upgrade?initialPlanType=team</a></div></li>
+          <li><div><b>Four Standard seats:</b> Helen, Vic, Harriet and tom@laserhq.co.uk. Every seat includes Claude Code.</div></li>
+          <li><div><b>Invite</b> from Organization settings › Members › Add member, and make Tom an Admin.</div></li>
+          <li><div><b>Everyone accepts</b> within 21 days. Already got Claude on your LaserHQ email? Tell Tom first.</div></li>
+        </ol>
+        <p class="note">$20 a seat a month paid yearly, or $25 monthly: $80 or $100 for all four, before tax (claude.com/pricing, 15 December 2026). Harriet's seat can move up to Premium later if she needs more use.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 11 the call -->
-<section class="step" data-title="Next week: the call">
+<!-- 6 erica -->
+<section class="step" data-title="Erica: what we need from Vic">
   <div class="inner">
-    <p class="k r">Next week</p>
-    <h2 class="r">One Zoom call. Tom does the install.</h2>
-    <ol class="timeline r">
-      <li><span class="t">Start</span><div><b>Tom takes over the Mac</b><p>Harriet shares her screen, Tom asks for remote control, Harriet clicks Approve. The first time, the Mac asks to let Zoom control it: System Settings › Privacy &amp; Security › Accessibility › turn on zoom.us.</p></div></li>
-      <li><span class="t">45 mins</span><div><b>Tom installs everything</b><p>Mostly waiting. When the Mac asks for its password, Harriet types it herself.</p></div></li>
-      <li><span class="t">5 mins</span><div><b>Harriet signs in to Claude</b><p>With her LaserHQ email, on the LaserHQ team.</p></div></li>
-      <li><span class="t">Rest</span><div><b>The first Reel together</b><p>Made from the footage already in Raw footage, start to finish.</p></div></li>
-    </ol>
+    <p class="k r"><span class="lg sm erica"><svg aria-hidden="true" focusable="false"><use href="#i-erica"/></svg></span>Erica</p>
+    <h2 class="r">What we need from Vic to switch Erica on.</h2>
+    <div class="egrid r">
+      <div class="ec">
+        <div class="hd"><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-gmail"/></svg></span><b>The five clinic inboxes</b></div>
+        <span class="when now">For January</span>
+        <p>A 15-minute call. Vic signs in to each clinic inbox once, while signed in to Google as the admin in case Google asks to allow Erica.</p>
+      </div>
+      <div class="ec">
+        <div class="hd"><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-shopify"/></svg></span><b>A Shopify staff place for Tom</b></div>
+        <span class="when now">For January</span>
+        <p class="path">Settings › Users › old user (e.g. Gurinder) › Remove. Then Add users › tom@laserhq.co.uk › Admin › Save.</p>
+        <p>Gives the enquiry address and the clinic drop-down on the contact form. The invite lasts 7 days.</p>
+        <a class="go" href="https://admin.shopify.com" target="_blank" rel="noopener">admin.shopify.com</a>
+      </div>
+      <div class="ec">
+        <div class="hd"><span class="lg erica"><svg aria-hidden="true" focusable="false"><use href="#i-erica"/></svg></span><b>Six quick answers</b></div>
+        <span class="when now">For January</span>
+        <ul>
+          <li>One deposit account for all clinics? Name as reference?</li>
+          <li>London men's back and torso: £240 or £250?</li>
+          <li>Which clinics offer CO₂?</li>
+          <li>Delete photos after 90 days?</li>
+          <li>Sunday wording</li>
+          <li>The team list</li>
+        </ul>
+      </div>
+      <div class="ec">
+        <div class="hd"><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-meta"/></svg></span><b>Make Tom a full admin on Meta</b></div>
+        <span class="when after">After January</span>
+        <p class="path">Settings › People › Invite people › tom@laserhq.co.uk › Full control › tick the Facebook page, Instagram and WhatsApp › Invite.</p>
+        <p>The same access lets Harriet's posts go out automatically later.</p>
+        <a class="go" href="https://business.facebook.com/settings" target="_blank" rel="noopener">business.facebook.com/settings</a>
+      </div>
+      <div class="ec">
+        <div class="hd"><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg></span><b>Papers for Meta verification</b></div>
+        <span class="when after">After January</span>
+        <p>The certificate of incorporation, plus a bank statement or utility bill showing the company name and address.</p>
+      </div>
+      <div class="ec">
+        <div class="hd"><span class="lg"><svg aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></span><b>Which WhatsApp?</b></div>
+        <span class="when after">After January</span>
+        <p>Is the clinic's WhatsApp number on WhatsApp Business, or ordinary WhatsApp? Have a look on the phone it's set up on.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- 12 sessions -->
-<section class="step" data-title="After the call">
+<!-- 7 next week -->
+<section class="step" data-title="Next week">
   <div class="inner">
-    <p class="k r">After the call</p>
-    <h2 class="r">Short sessions until Harriet runs it on her own.</h2>
-    <ol class="sessions r">
-      <li><div class="when">Next week</div><b>Install and first Reel</b><p>The set-up, a tour, and a Reel from real footage.</p></li>
-      <li><div class="when">A week later</div><b>Graphics and carousels</b><p>A carousel, an offer graphic, captions, and sending them for approval.</p></li>
-      <li><div class="when">A week later</div><b>Planning a month</b><p>A month's plan, a competitor ads check and a trends search.</p></li>
-      <li><div class="when">A week later</div><b>On her own</b><p>Harriet runs a week's posts with Tom watching, and knows what to do if something goes wrong.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 13 agree -->
-<section class="step" data-title="To agree today">
-  <div class="inner">
-    <p class="k r">To agree today</p>
-    <h2 class="r">Four decisions and we're set.</h2>
-    <ul class="agree r">
-      <li><b>The date for the Zoom call</b><span>About an hour and a half</span></li>
-      <li><b>Who creates the Shared Drive</b><span>Tom, or Harriet</span></li>
-      <li><b>Who approves posts</b><span>Helen, Vic, or either</span></li>
-      <li><b>Tom's seat on Claude Team</b><span>One seat on LaserHQ's bill</span><p>So Tom can sign in as LaserHQ to support Harriet and test updates.</p></li>
-    </ul>
+    <p class="k r"><span class="lg sm zoom"><svg aria-hidden="true" focusable="false"><use href="#i-zoom"/></svg></span>Next week</p>
+    <h2 class="r">One Zoom call, then three short sessions.</h2>
+    <div class="nextwk r">
+      <div>
+        <h3>The call, about an hour and a half</h3>
+        <ol class="timeline">
+          <li><span class="t">Start</span><div><b>Tom takes over the Mac</b><p>Harriet shares her screen and clicks Approve. The first time: System Settings › Privacy &amp; Security › Accessibility › turn on zoom.us.</p></div></li>
+          <li><span class="t">45 mins</span><div><b>Tom installs everything</b><p>Mostly waiting. Harriet types the Mac password herself.</p></div></li>
+          <li><span class="t">5 mins</span><div><b>Harriet signs in to Claude</b><p>With her LaserHQ email, on the LaserHQ team.</p></div></li>
+          <li><span class="t">Rest</span><div><b>The first Reel together</b><p>From the footage already in Raw footage.</p></div></li>
+        </ol>
+        <p class="small" style="margin-top:12px">Before the call, Harriet installs Zoom (<a href="https://zoom.us/download" target="_blank" rel="noopener">zoom.us/download</a>) and tells Tom her macOS version.</p>
+      </div>
+      <div>
+        <h3>After the call, a week apart</h3>
+        <ol class="sessions">
+          <li><span class="wn">Session 2</span><b>Graphics and carousels</b><p>A carousel, an offer graphic and captions.</p></li>
+          <li><span class="wn">Session 3</span><b>Planning a month</b><p>A month's plan, a competitor ads check and a trends search.</p></li>
+          <li><span class="wn">Session 4</span><b>On her own</b><p>Harriet runs a week's posts with Tom watching.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="agree r">
+      <h3>To agree today</h3>
+      <ul>
+        <li><b>The date for the Zoom call</b><span>About an hour and a half</span></li>
+        <li><b>Who creates the Shared Drive</b><span>Harriet, or Tom</span></li>
+        <li><b>Tom's seat on Claude Team</b><span>One seat on LaserHQ's bill, so Tom can support Harriet</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
