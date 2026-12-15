@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>LaserHQ · How your social media works with Claude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1f1f1f; --panel:#2a2a2a; --line:#3a3a3a; --text:#f2efe9; --soft:#bdb7ad; --faint:#a39d92;
+  --gold:#cba743; --gold-deep:#96743d; --cream:#e5e0d8;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg)}
+body{font-family:"Jost",system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;
+  display:grid;grid-template-rows:auto 1fr auto;height:100dvh;overflow:hidden}
+a{color:var(--gold)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;position:relative}
+.top img{height:40px;width:auto;display:block}
+.count{font-size:14px;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .45s var(--ease)}
+
+/* stage */
+.stage{position:relative;overflow:hidden}
+.step{position:absolute;inset:0;overflow-y:auto;padding:48px 32px 32px;display:none}
+.step.on{display:flex;flex-direction:column}
+.inner{max-width:1040px;width:100%;margin:auto}
+.k{font-size:14px;color:var(--gold);font-weight:500;margin-bottom:12px}
+h1{text-wrap:balance;font-weight:400;font-size:clamp(32px,5vw,60px);line-height:1.08;letter-spacing:-.015em;max-width:16ch}
+h2{text-wrap:balance;font-weight:400;font-size:clamp(26px,3.6vw,44px);line-height:1.12;letter-spacing:-.01em;max-width:22ch}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--soft);max-width:60ch;margin-top:16px}
+p{line-height:1.55}
+.small{font-size:14px;color:var(--faint);line-height:1.5}
+
+/* entrance: quick and quiet */
+.step.on .r{animation:rise .5s var(--ease) both}
+.step.on .r:nth-child(2){animation-delay:.04s}.step.on .r:nth-child(3){animation-delay:.08s}
+.step.on .r:nth-child(4){animation-delay:.12s}.step.on .r:nth-child(5){animation-delay:.16s}
+.step.on .r:nth-child(6){animation-delay:.2s}.step.on .r:nth-child(7){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* cover */
+.cover{display:grid;align-content:center;min-height:100%}
+.cover .logo{width:min(320px,60vw);margin-bottom:48px}
+.cover .who{margin-top:32px;font-size:15px;color:var(--faint)}
+.start{margin-top:32px;display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#1f1f1f;font-weight:500;
+  padding:12px 24px;border-radius:999px;transition:transform .2s var(--ease),background .2s}
+.start:hover{background:#d8b654;transform:translateY(-2px)}
+
+/* points list */
+.points{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.points div{border-top:1px solid var(--line);padding-top:16px}
+.points b{display:block;font-weight:500;font-size:18px;margin-bottom:8px}
+.points p{color:var(--soft);font-size:16px}
+
+/* brain diagram */
+.brain{margin-top:48px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.brain .box{background:var(--panel);border-radius:12px;padding:24px}
+.brain .box h3{font-weight:500;font-size:16px;color:var(--gold);margin-bottom:12px}
+.brain ul{list-style:none;display:grid;gap:8px;color:var(--soft);font-size:15px}
+.brain .mid{text-align:center}
+.brain .mid span{display:block;font-size:22px;font-weight:500}
+.brain .arrow{width:80px;height:2px;background:var(--gold-deep);margin:12px auto;position:relative}
+.brain .arrow:after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:var(--gold-deep);border-right:0}
+
+/* people */
+.people{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.person{background:var(--panel);border-radius:12px;padding:24px}
+.person .nm{font-size:22px;font-weight:500}
+.person .rl{font-size:14px;color:var(--gold);margin:4px 0 16px}
+.person ul{list-style:none;display:grid;gap:12px}
+.person li{color:var(--soft);font-size:15px;line-height:1.45;padding-left:16px;position:relative}
+.person li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold-deep)}
+
+/* flow */
+.flow{margin-top:48px;display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative;list-style:none}
+.flow:before{content:"";position:absolute;left:8.33%;right:8.33%;top:23px;height:2px;background:var(--line)}
+.flow .fill{position:absolute;left:8.33%;top:23px;height:2px;background:var(--gold);width:0}
+.step.on .flow .fill{animation:fill 2.4s .3s var(--ease) forwards}
+@keyframes fill{to{width:83.34%}}
+.flow li{text-align:center;padding:0 8px;position:relative}
+.flow .dot{width:48px;height:48px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--bg);
+  border:2px solid var(--line);font-weight:500;font-size:16px;position:relative;z-index:1}
+.step.on .flow .dot{animation:lit .3s var(--ease) forwards}
+.step.on .flow li:nth-child(2) .dot{animation-delay:.3s}.step.on .flow li:nth-child(3) .dot{animation-delay:.75s}
+.step.on .flow li:nth-child(4) .dot{animation-delay:1.2s}.step.on .flow li:nth-child(5) .dot{animation-delay:1.65s}
+.step.on .flow li:nth-child(6) .dot{animation-delay:2.1s}.step.on .flow li:nth-child(7) .dot{animation-delay:2.55s}
+@keyframes lit{to{border-color:var(--gold);color:var(--gold)}}
+.flow b{display:block;font-weight:500;font-size:17px;margin-bottom:8px}
+.flow p{font-size:14px;color:var(--soft);line-height:1.45}
+.flow em{font-style:normal;color:var(--cream)}
+
+/* example chat */
+.chatwrap{margin-top:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+.chat{background:#141414;border-radius:12px;padding:24px;border:1px solid var(--line);position:relative}
+.tag{position:absolute;top:-12px;left:24px;background:var(--gold);color:#1f1f1f;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+.msg{margin-top:16px;font-size:15px;line-height:1.5}
+.msg:first-of-type{margin-top:8px}
+.msg .w{display:block;font-size:13px;color:var(--faint);margin-bottom:4px}
+.msg.h{color:var(--cream)}
+.msg.h .t{display:inline-block;background:#2e2a22;border-radius:8px;padding:8px 12px}
+.msg.c .t{color:var(--soft)}
+.side h3{font-weight:500;font-size:18px;margin-bottom:12px}
+.side ul{list-style:none;display:grid;gap:12px;color:var(--soft);font-size:15px;line-height:1.45}
+.side li{padding-left:16px;position:relative}
+.side li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold-deep)}
+
+/* makes */
+.makes{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;list-style:none}
+.makes li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.makes .n{color:var(--gold);font-weight:500;font-variant-numeric:tabular-nums}
+.makes b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
+.makes p{color:var(--soft);font-size:15px}
+
+/* rules */
+.rules{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.rule{border-left:2px solid var(--gold);padding:4px 0 4px 24px}
+.rule b{display:block;font-weight:500;font-size:19px;margin-bottom:8px}
+.rule p{color:var(--soft);font-size:15px}
+
+/* drive tree */
+.drive{margin-top:48px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.tree{background:var(--panel);border-radius:12px;padding:24px;font-size:16px}
+.tree .root{font-weight:500;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.tree ul{list-style:none;display:grid;gap:4px;margin-left:12px;border-left:1px solid var(--line);padding-left:20px}
+.tree li{padding:8px 0}
+.tree li b{font-weight:500;display:block}
+.tree li span{color:var(--soft);font-size:14px}
+.fold{width:20px;height:16px;background:var(--gold-deep);border-radius:2px 4px 4px 4px;position:relative;flex:none}
+.fold:before{content:"";position:absolute;top:-3px;left:0;width:9px;height:4px;background:var(--gold-deep);border-radius:2px 2px 0 0}
+.access h3{font-weight:500;font-size:18px;margin-bottom:12px}
+.access table{width:100%;border-collapse:collapse;font-size:15px}
+.access td{padding:12px 0;border-top:1px solid var(--line);vertical-align:top}
+.access td:last-child{color:var(--soft);text-align:right}
+.ask{margin-top:24px;background:#2e2a22;border-radius:12px;padding:16px 24px;font-size:15px;line-height:1.5;color:var(--cream)}
+.ask b{color:var(--gold);font-weight:500}
+
+/* team */
+.team{margin-top:32px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.how{list-style:none;counter-reset:s;display:grid;gap:16px}
+.how li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;font-size:16px;line-height:1.5;color:var(--soft)}
+.how li:before{content:counter(s);width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);
+  display:grid;place-items:center;font-size:14px;font-weight:500}
+.how b{color:var(--text);font-weight:500}
+.link{display:inline-block;margin-top:4px;word-break:break-all}
+.price{background:var(--panel);border-radius:12px;padding:24px}
+.price h3{font-weight:500;font-size:16px;color:var(--gold);margin-bottom:12px}
+.price table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.price th{font-weight:400;color:var(--faint);text-align:right;font-size:13px;padding-bottom:8px}
+.price th:first-child{text-align:left}
+.price td{padding:12px 0;border-top:1px solid var(--line);text-align:right}
+.price td:first-child{text-align:left}
+.price td small{display:block;color:var(--faint);font-size:13px}
+.price .note{margin-top:16px;font-size:13px;color:var(--faint);line-height:1.5}
+
+/* week checklists */
+.week{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.col{background:var(--panel);border-radius:12px;padding:24px}
+.col .nm{font-size:20px;font-weight:500;margin-bottom:16px}
+.col ul{list-style:none;display:grid;gap:16px}
+.col li{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:15px;line-height:1.45;color:var(--soft)}
+.col li:before{content:"";width:16px;height:16px;border:1.5px solid var(--gold-deep);border-radius:4px;margin-top:3px}
+.col li b{color:var(--text);font-weight:500}
+
+/* call timeline */
+.timeline{margin-top:48px;list-style:none;display:grid;gap:0;max-width:760px}
+.timeline li{display:grid;grid-template-columns:96px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--line)}
+.timeline .t{color:var(--gold);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.timeline b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
+.timeline p{color:var(--soft);font-size:15px}
+
+/* sessions */
+.sessions{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none}
+.sessions li{border-top:2px solid var(--line);padding-top:16px}
+.sessions li:first-child{border-top-color:var(--gold)}
+.sessions .when{font-size:13px;color:var(--gold);margin-bottom:8px}
+.sessions b{display:block;font-weight:500;font-size:18px;margin-bottom:8px}
+.sessions p{color:var(--soft);font-size:15px}
+
+/* agree */
+.agree{margin-top:48px;list-style:none;display:grid;gap:0;max-width:820px}
+.agree li{display:grid;grid-template-columns:1fr auto;gap:24px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.agree b{font-weight:500;font-size:18px}
+.agree span{color:var(--soft);font-size:15px;text-align:right}
+.agree p{grid-column:1/-1;color:var(--soft);font-size:15px;margin-top:-8px}
+
+/* bottom nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 32px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.nav .by{font-size:13px;color:var(--faint)}
+.nav .by a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--line)}
+.nav .by a:hover{color:var(--soft)}
+.btns{display:flex;gap:12px}
+.btn{padding:12px 24px;border-radius:999px;font-weight:500;font-size:15px;transition:background .2s,color .2s,transform .2s var(--ease),opacity .2s}
+.btn.back{border:1px solid var(--line);color:var(--soft)}
+.btn.back:hover{border-color:var(--faint);color:var(--text)}
+.btn.next{background:var(--gold);color:#1f1f1f}
+.btn.next:hover{background:#d8b654;transform:translateX(2px)}
+.btn[disabled]{opacity:.3;pointer-events:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+@media (max-width:860px){
+  .top{padding:12px 16px}.top img{height:32px}
+  .step{padding:32px 16px 24px}
+  .points,.people,.week,.rules,.makes,.chatwrap,.drive,.team{grid-template-columns:1fr;gap:16px}
+  .points,.people,.week,.rules,.makes,.drive,.team{margin-top:32px}
+  .chatwrap,.drive,.team{gap:32px}
+  .brain{grid-template-columns:1fr;margin-top:32px}
+  .brain .arrow{width:2px;height:32px}
+  .brain .arrow:after{right:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top-color:var(--gold-deep);border-bottom:0}
+  .flow{grid-template-columns:1fr;margin-top:32px}
+  .flow:before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto}
+  .flow .fill{left:23px;top:24px;width:2px!important;height:0}
+  .step.on .flow .fill{animation:fillv 2.4s .3s var(--ease) forwards}
+  .flow li{display:grid;grid-template-columns:48px 1fr;gap:16px;text-align:left;padding:0 0 24px}
+  .flow .dot{margin:0}
+  .sessions{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .timeline li{grid-template-columns:72px 1fr;gap:16px}
+  .agree li{grid-template-columns:1fr;gap:4px}.agree span{text-align:left}.agree p{margin-top:4px}
+  .nav{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .nav .by{display:none}
+  .btns{width:100%;justify-content:space-between}
+  .btn{flex:1;text-align:center}
+}
+@keyframes fillv{to{height:calc(100% - 72px)}}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="logo.png" alt="LaserHQ" width="438" height="227">
+  <span class="count" aria-live="polite"><span id="n">1</span> of <span id="t">13</span></span>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+
+<main class="stage" id="stage">
+
+<!-- 1 cover -->
+<section class="step" data-title="Start">
+  <div class="inner cover">
+    <h1 class="r">Your social media, made in the clinic with Claude.</h1>
+    <p class="lead r">How it works, who does what, and what happens over the next two weeks.</p>
+    <p class="who r">For Helen, Vic and Harriet · December 2026</p>
+    <div class="r"><button class="start" data-go="next">Start the walk-through <span aria-hidden="true">→</span></button></div>
+  </div>
+</section>
+
+<!-- 2 what it is -->
+<section class="step" data-title="What it is">
+  <div class="inner">
+    <p class="k r">What it is</p>
+    <h2 class="r">Claude, set up for LaserHQ, on Harriet's Mac.</h2>
+    <div class="brain r">
+      <div class="box">
+        <h3>LaserHQ's brain</h3>
+        <ul><li>Who we are and who we're for</li><li>Treatments and prices</li><li>How we sound</li><li>Rules, consent and small print</li><li>What's on through the year</li></ul>
+      </div>
+      <div class="mid"><div class="arrow"></div><span>Claude</span><div class="arrow"></div></div>
+      <div class="box">
+        <h3>What comes out</h3>
+        <ul><li>Reels, TikToks and Shorts</li><li>Post graphics and carousels</li><li>Captions and hashtags</li><li>A plan for the week or month</li></ul>
+      </div>
+    </div>
+    <div class="points r">
+      <div><b>It knows the business</b><p>Everything it writes starts from LaserHQ's own facts, prices and voice.</p></div>
+      <div><b>Plain English</b><p>Harriet asks for what she wants, in her own words. No Canva, CapCut or code.</p></div>
+      <div><b>It's all yours</b><p>LaserHQ's Claude account, Google Drive and Mac. Nothing runs through Tomoni.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 who does what -->
+<section class="step" data-title="Who does what">
+  <div class="inner">
+    <p class="k r">Who does what</p>
+    <h2 class="r">Harriet makes it. Helen or Vic says yes.</h2>
+    <div class="people r">
+      <div class="person"><div class="nm">Harriet</div><div class="rl">Makes the posts</div>
+        <ul><li>Films clips, or collects them from the team</li><li>Asks Claude for the Reel, graphic or caption</li><li>Checks it and sends it for approval</li><li>Posts it by hand once it's approved</li></ul></div>
+      <div class="person"><div class="nm">Helen and Vic</div><div class="rl">Approve, and own the account</div>
+        <ul><li>Say yes before anything goes out</li><li>Helen owns the Claude account and the bill</li><li>Drop any clips they film into Raw footage</li></ul></div>
+      <div class="person"><div class="nm">Tom</div><div class="rl">Sets it up and supports it</div>
+        <ul><li>Installs everything on Harriet's Mac</li><li>Trains Harriet over four short sessions</li><li>Keeps the tools up to date and fixes problems</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 flow -->
+<section class="step" data-title="How a post gets made">
+  <div class="inner">
+    <p class="k r">How a post gets made</p>
+    <h2 class="r">From a phone clip to a finished post.</h2>
+    <ol class="flow r">
+      <span class="fill" aria-hidden="true"></span>
+      <li><span class="dot">1</span><div><b>Film</b><p>Upright, HDR off, short clips of 3 to 8 seconds.</p></div></li>
+      <li><span class="dot">2</span><div><b>Drop</b><p>Into <em>Raw footage</em> in the Shared Drive.</p></div></li>
+      <li><span class="dot">3</span><div><b>Ask</b><p>Harriet tells Claude what she wants, in plain words.</p></div></li>
+      <li><span class="dot">4</span><div><b>Claude makes it</b><p>Edits, subtitles, logo, caption. Checks its own work.</p></div></li>
+      <li><span class="dot">5</span><div><b>Approve</b><p>Harriet checks it. Helen or Vic says yes.</p></div></li>
+      <li><span class="dot">6</span><div><b>Post</b><p>Harriet posts it, then moves it to <em>Posted</em>.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 example -->
+<section class="step" data-title="What it looks like">
+  <div class="inner">
+    <p class="k r">What it looks like</p>
+    <h2 class="r">Harriet types. Claude does the work.</h2>
+    <div class="chatwrap r">
+      <div class="chat" aria-label="Example conversation">
+        <span class="tag">Example</span>
+        <div class="msg h"><span class="w">Harriet</span><span class="t">Make a Reel from the clips in Raw footage called patch-test. Put the key points as captions.</span></div>
+        <div class="msg c"><span class="w">Claude</span><span class="t">I've found 4 clips. Plan: open on the patch test close-up, three short captions, subtitles on, logo in the corner, booking details at the end. About 25 seconds. Shall I go ahead?</span></div>
+        <div class="msg h"><span class="w">Harriet</span><span class="t">Yes please</span></div>
+        <div class="msg c"><span class="w">Claude</span><span class="t">Done. I've checked every frame: text clear of faces, logo visible. The video's open for you to watch, and the caption's saved with 4 hashtags. Any changes?</span></div>
+        <div class="msg h"><span class="w">Harriet</span><span class="t">Make the text bigger.</span></div>
+      </div>
+      <div class="side">
+        <h3>Things Harriet can say</h3>
+        <ul>
+          <li>Plan next week's posts.</li>
+          <li>Make a 5-slide carousel about aftercare after laser.</li>
+          <li>Swap clip 2 and 3. Make it shorter.</li>
+          <li>Write the caption and save it with the hashtags.</li>
+          <li>What are other clinics running as Facebook ads at the moment?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 what it makes -->
+<section class="step" data-title="What it can make">
+  <div class="inner">
+    <p class="k r">What it can make</p>
+    <h2 class="r">One place for the whole month's content.</h2>
+    <ul class="makes r">
+      <li><span class="n">01</span><div><b>Reels, TikToks and Shorts</b><p>From the team's phone clips: cut, subtitled, branded, with music.</p></div></li>
+      <li><span class="n">02</span><div><b>Graphics and carousels</b><p>In LaserHQ's colours, font and logo, ready for Instagram and Facebook.</p></div></li>
+      <li><span class="n">03</span><div><b>Captions that sound like you</b><p>Written in the LaserHQ voice and checked so they don't read as AI.</p></div></li>
+      <li><span class="n">04</span><div><b>Plans for the week or month</b><p>Built around what's on: offers, seasons and treatments.</p></div></li>
+      <li><span class="n">05</span><div><b>What other clinics are running</b><p>A look at competitors' Facebook and Instagram ads.</p></div></li>
+      <li><span class="n">06</span><div><b>What people are talking about</b><p>Trends and questions from the last 30 days, for post ideas.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 rules -->
+<section class="step" data-title="The rules">
+  <div class="inner">
+    <p class="k r">The rules</p>
+    <h2 class="r">Four things that never bend.</h2>
+    <div class="rules r">
+      <div class="rule"><b>Consent</b><p>No client's face, body, before-and-after or story goes out without their separate written consent for social media. Claude asks every time.</p></div>
+      <div class="rule"><b>Privacy</b><p>Never paste a client's contact details, health details or medical questionnaire into Claude.</p></div>
+      <div class="rule"><b>Approval</b><p>Nothing is posted until Helen or Vic has said yes.</p></div>
+      <div class="rule"><b>Facts</b><p>Claude only uses what's in the brain. If it isn't sure of a price, offer or result, it asks.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 shared drive -->
+<section class="step" data-title="The Shared Drive">
+  <div class="inner">
+    <p class="k r">The Shared Drive</p>
+    <h2 class="r">One shared folder for every clip and post.</h2>
+    <div class="drive r">
+      <div class="tree">
+        <div class="root"><span class="fold"></span>LaserHQ Marketing</div>
+        <ul>
+          <li><b>Set-up</b><span>The install kit. Tom looks after this.</span></li>
+          <li><b>Raw footage</b><span>Everyone drops their phone clips here.</span></li>
+          <li><b>Ready to post</b><span>Finished posts with their captions, waiting to go out.</span></li>
+          <li><b>Posted</b><span>Moved here once they're live.</span></li>
+        </ul>
+      </div>
+      <div class="access">
+        <h3>Who has access</h3>
+        <table>
+          <tr><td>Harriet</td><td>Content manager</td></tr>
+          <tr><td>Helen</td><td>Manager</td></tr>
+          <tr><td>Vic</td><td>Content manager</td></tr>
+          <tr><td>tom@laserhq.co.uk</td><td>Manager</td></tr>
+        </table>
+        <div class="ask"><b>To agree today:</b> who creates it. Either Tom sets it up from tom@laserhq.co.uk, or Harriet does and adds Tom as Manager.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 claude team -->
+<section class="step" data-title="Claude Team">
+  <div class="inner">
+    <p class="k r">Claude Team</p>
+    <h2 class="r">Helen sets up the account. Everyone gets a seat.</h2>
+    <div class="team r">
+      <ol class="how">
+        <li><div><b>Helen signs up</b> with her LaserHQ email and pays with the LaserHQ card.<br><a class="link" href="https://claude.ai/upgrade?initialPlanType=team" target="_blank" rel="noopener">claude.ai/upgrade?initialPlanType=team</a></div></li>
+        <li><div><b>Four seats:</b> Helen, Vic, Harriet and Tom (tom@laserhq.co.uk). Every seat includes Claude Code.</div></li>
+        <li><div><b>Invite everyone</b> from Organization settings › Members › Add member, using their LaserHQ email. Make Tom an Admin.</div></li>
+        <li><div><b>Everyone accepts</b> the email invite. Invites run out after 21 days.</div></li>
+        <li><div><b>Already got Claude</b> on your LaserHQ email? Tell Tom before you accept.</div></li>
+      </ol>
+      <div class="price">
+        <h3>What it costs (per person, per month)</h3>
+        <table>
+          <tr><th>Seat</th><th>Paid yearly</th><th>Paid monthly</th></tr>
+          <tr><td>Standard<small>Right for all four to start</small></td><td>$20</td><td>$25</td></tr>
+          <tr><td>Premium<small>5 times more use, if Harriet needs it</small></td><td>$100</td><td>$125</td></tr>
+        </table>
+        <p class="note">Four Standard seats: $80 a month paid yearly, or $100 paid monthly. US dollar prices from claude.com/pricing, checked 15 December 2026, before any tax. A seat can be moved up to Premium later.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 this week -->
+<section class="step" data-title="This week">
+  <div class="inner">
+    <p class="k r">This week</p>
+    <h2 class="r">Get everything ready before the call.</h2>
+    <div class="week r">
+      <div class="col"><div class="nm">Helen</div>
+        <ul><li><span>Set up <b>Claude Team</b> and invite Vic, Harriet and Tom</span></li><li><span>Make Tom an Admin</span></li></ul></div>
+      <div class="col"><div class="nm">Harriet</div>
+        <ul>
+          <li><span>Accept the <b>Claude invite</b></span></li>
+          <li><span>Install <b>Google Drive for desktop</b> and sign in with your LaserHQ account: <a href="https://www.google.com/drive/download/" target="_blank" rel="noopener">google.com/drive/download</a></span></li>
+          <li><span>Check the <b>LaserHQ Marketing</b> Shared Drive is there, with Tom on it</span></li>
+          <li><span>Put all the <b>raw footage</b> into Raw footage</span></li>
+          <li><span>Install <b>Zoom</b> on your Mac</span></li>
+          <li><span>Tell Tom your <b>macOS version</b> (Apple menu › About This Mac)</span></li>
+        </ul></div>
+      <div class="col"><div class="nm">Vic and Tom</div>
+        <ul><li><span>Vic: accept the <b>Claude invite</b></span></li><li><span>Tom: put the install kit in <b>Set-up</b></span></li><li><span>Tom: send the Zoom link</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 the call -->
+<section class="step" data-title="Next week: the call">
+  <div class="inner">
+    <p class="k r">Next week</p>
+    <h2 class="r">One Zoom call. Tom does the install.</h2>
+    <ol class="timeline r">
+      <li><span class="t">Start</span><div><b>Tom takes over the Mac</b><p>Harriet shares her screen, Tom asks for remote control, Harriet clicks Approve. The first time, the Mac asks to let Zoom control it: System Settings › Privacy &amp; Security › Accessibility › turn on zoom.us.</p></div></li>
+      <li><span class="t">45 mins</span><div><b>Tom installs everything</b><p>Mostly waiting. When the Mac asks for its password, Harriet types it herself.</p></div></li>
+      <li><span class="t">5 mins</span><div><b>Harriet signs in to Claude</b><p>With her LaserHQ email, on the LaserHQ team.</p></div></li>
+      <li><span class="t">Rest</span><div><b>The first Reel together</b><p>Made from the footage already in Raw footage, start to finish.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 12 sessions -->
+<section class="step" data-title="After the call">
+  <div class="inner">
+    <p class="k r">After the call</p>
+    <h2 class="r">Short sessions until Harriet runs it on her own.</h2>
+    <ol class="sessions r">
+      <li><div class="when">Next week</div><b>Install and first Reel</b><p>The set-up, a tour, and a Reel from real footage.</p></li>
+      <li><div class="when">A week later</div><b>Graphics and carousels</b><p>A carousel, an offer graphic, captions, and sending them for approval.</p></li>
+      <li><div class="when">A week later</div><b>Planning a month</b><p>A month's plan, a competitor ads check and a trends search.</p></li>
+      <li><div class="when">A week later</div><b>On her own</b><p>Harriet runs a week's posts with Tom watching, and knows what to do if something goes wrong.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 13 agree -->
+<section class="step" data-title="To agree today">
+  <div class="inner">
+    <p class="k r">To agree today</p>
+    <h2 class="r">Four decisions and we're set.</h2>
+    <ul class="agree r">
+      <li><b>The date for the Zoom call</b><span>About an hour and a half</span></li>
+      <li><b>Who creates the Shared Drive</b><span>Tom, or Harriet</span></li>
+      <li><b>Who approves posts</b><span>Helen, Vic, or either</span></li>
+      <li><b>Tom's seat on Claude Team</b><span>One seat on LaserHQ's bill</span><p>So Tom can sign in as LaserHQ to support Harriet and test updates.</p></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="nav">
+  <span class="by">Set up by <a href="https://withtomoni.com" target="_blank" rel="noopener">Tomoni</a></span>
+  <div class="btns">
+    <button class="btn back" id="back" aria-label="Previous step">Back</button>
+    <button class="btn next" id="next" aria-label="Next step">Next</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('.step')), i=0;
+  var nEl=document.getElementById('n'), bar=document.getElementById('bar'), back=document.getElementById('back'), next=document.getElementById('next');
+  document.getElementById('t').textContent=steps.length;
+  function show(k,push){
+    k=Math.max(0,Math.min(steps.length-1,k));
+    steps[i].classList.remove('on'); i=k; steps[i].classList.add('on'); steps[i].scrollTop=0;
+    nEl.textContent=i+1; bar.style.width=((i+1)/steps.length*100)+'%';
+    back.disabled=i===0; next.textContent=i===steps.length-1?'Back to start':'Next';
+    document.title='LaserHQ · '+steps[i].dataset.title;
+    if(push!==false) history.replaceState(null,'','#'+(i+1));
+  }
+  function go(d){ if(d>0&&i===steps.length-1) return show(0); show(i+d); }
+  next.onclick=function(){go(1)}; back.onclick=function(){go(-1)};
+  document.addEventListener('click',function(e){ if(e.target.closest('[data-go="next"]')) go(1); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!e.target.closest('button,a'))){e.preventDefault();go(1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  });
+  var sx=null,sy=null, st=document.getElementById('stage');
+  st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  st.addEventListener('touchend',function(e){ if(sx===null)return; var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5) go(dx<0?1:-1); sx=null; },{passive:true});
+  var h=parseInt(location.hash.slice(1),10); show(h>0?h-1:0,false);
+})();
+</script>
+</body>
+</html>
