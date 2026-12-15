@@ -229,12 +229,16 @@ p{line-height:1.55}
 /* meeting flow chart */
 .agenda{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 48px;list-style:none;counter-reset:a}
 .agenda li{position:relative}
-.agenda li:not(.end):after{content:"";position:absolute;top:50%;right:-40px;width:32px;height:2px;background:var(--gold-deep)}
-.agenda li:not(.end):before{content:"";position:absolute;top:calc(50% - 4px);right:-40px;width:8px;height:8px;border-top:2px solid var(--gold-deep);border-right:2px solid var(--gold-deep);transform:rotate(45deg)}
-.agenda li:nth-child(3):after,.agenda li:nth-child(3):before,.agenda li:nth-child(6):after,.agenda li:nth-child(6):before{display:none}
+.agenda li:not(.end):after{content:"";position:absolute;top:50%;right:-40px;width:32px;height:2px;background:var(--gold)}
+.agenda li:not(.end):before{content:"";position:absolute;top:calc(50% - 4px);right:-40px;width:8px;height:8px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.agenda li:nth-child(3):before,.agenda li:nth-child(6):before{display:none}
 .agenda .nd{counter-increment:a;width:100%;height:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;
   background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;transition:border-color .2s,transform .2s var(--ease)}
 .agenda .nd:hover{border-color:var(--gold);transform:translateY(-2px)}
+.agenda li:nth-child(3):after{display:block;content:"";top:100%;right:50%;width:calc(200% + 96px);height:20px;background:none;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);border-radius:0 0 8px 0}
+.agenda li:nth-child(4) .nd:before{content:"";position:absolute;left:50%;top:-20px;width:2px;height:20px;background:var(--gold)}
+.agenda li:nth-child(6):after{display:block;content:"";top:100%;left:50%;right:auto;width:2px;height:40px;background:var(--gold)}
+.agenda .nd{position:relative;min-height:80px}
 .agenda .nd b{display:block;font-weight:500;font-size:17px}
 .agenda .nd span.s{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:2px}
 .agenda .num{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:14px;font-variant-numeric:tabular-nums}
@@ -253,7 +257,8 @@ p{line-height:1.55}
   .agenda{grid-template-columns:1fr;gap:24px}
   .agenda li:not(.end):after{display:block!important;top:auto;bottom:-24px;right:auto;left:35px;width:2px;height:24px}
   .agenda li:not(.end):before{display:none!important}
-  .agenda li:nth-child(6):after{display:block!important}
+  .agenda li:nth-child(3):after,.agenda li:nth-child(6):after{border:0;border-radius:0;width:2px;height:24px;background:var(--gold)}
+  .agenda li:nth-child(4) .nd:before{display:none}
   .agenda .end .nd{grid-template-columns:auto 1fr}
   .agenda .end .items{grid-column:1/-1;justify-content:flex-start}
 }
@@ -283,7 +288,7 @@ p{line-height:1.55}
     <ol class="agenda r" aria-label="Meeting order. Click a step to jump to it.">
       <li><button class="nd" data-goto="2"><span class="num" aria-hidden="true"></span><span><b>Welcome</b><span class="s">What this is and who it's for</span></span></button></li>
       <li><button class="nd" data-goto="3"><span class="num" aria-hidden="true"></span><span><b>How it works</b><span class="s">From a phone clip to a finished post</span></span></button></li>
-      <li><button class="nd" data-goto="4"><span class="num" aria-hidden="true"></span><span><b>Who does what</b><span class="s">Harriet, Helen and Vic, Tom, and the four rules</span></span></button></li>
+      <li><button class="nd" data-goto="4"><span class="num" aria-hidden="true"></span><span><b>Who does what</b><span class="s">Everyone's part, and the four rules</span></span></button></li>
       <li><button class="nd" data-goto="5"><span class="num" aria-hidden="true"></span><span><b>What it looks like</b><span class="s">An example chat with Claude</span></span></button></li>
       <li><button class="nd" data-goto="6"><span class="num" aria-hidden="true"></span><span><b>Set-up this week</b><span class="s">The Shared Drive and Claude Team</span></span></button></li>
       <li><button class="nd" data-goto="7"><span class="num" aria-hidden="true"></span><span><b>Erica</b><span class="s">What we need from Vic</span></span></button></li>
