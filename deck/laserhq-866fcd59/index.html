@@ -226,6 +226,37 @@ p{line-height:1.55}
   .btn{flex:1;text-align:center}
 }
 @keyframes fillv{to{height:calc(100% - 80px)}}
+/* meeting flow chart */
+.agenda{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 48px;list-style:none;counter-reset:a}
+.agenda li{position:relative}
+.agenda li:not(.end):after{content:"";position:absolute;top:50%;right:-40px;width:32px;height:2px;background:var(--gold-deep)}
+.agenda li:not(.end):before{content:"";position:absolute;top:calc(50% - 4px);right:-40px;width:8px;height:8px;border-top:2px solid var(--gold-deep);border-right:2px solid var(--gold-deep);transform:rotate(45deg)}
+.agenda li:nth-child(3):after,.agenda li:nth-child(3):before,.agenda li:nth-child(6):after,.agenda li:nth-child(6):before{display:none}
+.agenda .nd{counter-increment:a;width:100%;height:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;transition:border-color .2s,transform .2s var(--ease)}
+.agenda .nd:hover{border-color:var(--gold);transform:translateY(-2px)}
+.agenda .nd b{display:block;font-weight:500;font-size:17px}
+.agenda .nd span.s{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:2px}
+.agenda .num{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.agenda .num:before{content:counter(a)}
+.agenda .end{grid-column:1/-1}
+.agenda .end .nd{background:var(--gold);color:#1f1f1f;border-color:var(--gold);grid-template-columns:auto 1fr auto}
+.agenda .end .nd span.s{color:#3a2f12}
+.agenda .end .num{border-color:#1f1f1f;color:#1f1f1f}
+.agenda .end .items{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.agenda .end .items i{font-style:normal;font-size:13px;background:rgba(31,31,31,.12);border-radius:999px;padding:4px 12px}
+.step.on .agenda li{animation:pop .4s var(--ease) both}
+.step.on .agenda li:nth-child(2){animation-delay:.08s}.step.on .agenda li:nth-child(3){animation-delay:.16s}
+.step.on .agenda li:nth-child(4){animation-delay:.24s}.step.on .agenda li:nth-child(5){animation-delay:.32s}
+.step.on .agenda li:nth-child(6){animation-delay:.4s}.step.on .agenda li:nth-child(7){animation-delay:.48s}
+@media (max-width:860px){
+  .agenda{grid-template-columns:1fr;gap:24px}
+  .agenda li:not(.end):after{display:block!important;top:auto;bottom:-24px;right:auto;left:35px;width:2px;height:24px}
+  .agenda li:not(.end):before{display:none!important}
+  .agenda li:nth-child(6):after{display:block!important}
+  .agenda .end .nd{grid-template-columns:auto 1fr}
+  .agenda .end .items{grid-column:1/-1;justify-content:flex-start}
+}
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
 }
@@ -237,13 +268,32 @@ p{line-height:1.55}
 
 <header class="top">
   <img src="logo.png" alt="LaserHQ" width="438" height="227">
-  <span class="count" aria-live="polite"><span id="n">1</span> of <span id="t">7</span></span>
+  <span class="count" aria-live="polite"><span id="n">1</span> of <span id="t">8</span></span>
   <div class="bar"><i id="bar"></i></div>
 </header>
 
 <main class="stage" id="stage">
 
 <!-- 1 cover -->
+<!-- 1 meeting flow -->
+<section class="step" data-title="Today's meeting">
+  <div class="inner">
+    <p class="k r">Today's meeting</p>
+    <h2 class="r">What we'll cover, in order.</h2>
+    <ol class="agenda r" aria-label="Meeting order. Click a step to jump to it.">
+      <li><button class="nd" data-goto="2"><span class="num" aria-hidden="true"></span><span><b>Welcome</b><span class="s">What this is and who it's for</span></span></button></li>
+      <li><button class="nd" data-goto="3"><span class="num" aria-hidden="true"></span><span><b>How it works</b><span class="s">From a phone clip to a finished post</span></span></button></li>
+      <li><button class="nd" data-goto="4"><span class="num" aria-hidden="true"></span><span><b>Who does what</b><span class="s">Harriet, Helen and Vic, Tom, and the four rules</span></span></button></li>
+      <li><button class="nd" data-goto="5"><span class="num" aria-hidden="true"></span><span><b>What it looks like</b><span class="s">An example chat with Claude</span></span></button></li>
+      <li><button class="nd" data-goto="6"><span class="num" aria-hidden="true"></span><span><b>Set-up this week</b><span class="s">The Shared Drive and Claude Team</span></span></button></li>
+      <li><button class="nd" data-goto="7"><span class="num" aria-hidden="true"></span><span><b>Erica</b><span class="s">What we need from Vic</span></span></button></li>
+      <li class="end"><button class="nd" data-goto="8"><span class="num" aria-hidden="true"></span><span><b>Next week, and what we agree today</b><span class="s">The Zoom call and three short sessions, then we agree:</span></span><span class="items"><i>Date for the Zoom call</i><i>Who creates the Shared Drive</i><i>Tom's seat on Claude Team</i></span></button></li>
+    </ol>
+    <p class="small r" style="margin-top:24px">Click any step to jump to it, or use the arrow keys.</p>
+  </div>
+</section>
+
+<!-- 2 start -->
 <section class="step" data-title="Start">
   <div class="inner cover">
     <h1 class="r">Your social media, made in the clinic with Claude.</h1>
@@ -292,7 +342,7 @@ p{line-height:1.55}
       <div class="person"><div class="nm">Harriet</div><div class="rl">Makes and approves the posts</div>
         <ul><li>Films clips, or collects them from the team</li><li>Asks Claude for the Reel, graphic or caption</li><li>Checks it against the rules and approves it</li><li>Posts it, then moves it to Posted</li></ul></div>
       <div class="person"><div class="nm">Helen and Vic</div><div class="rl">Own the accounts</div>
-        <ul><li>Helen owns Claude Team and the bill</li><li>Vic sets up what Erica needs (slide 6)</li><li>Drop any clips they film into Raw footage</li></ul></div>
+        <ul><li>Helen owns Claude Team and the bill</li><li>Vic sets up what Erica needs (slide 7)</li><li>Drop any clips they film into Raw footage</li></ul></div>
       <div class="person"><div class="nm">Tom</div><div class="rl">Sets it up and supports it</div>
         <ul><li>Installs everything on Harriet's Mac</li><li>Trains Harriet over four short sessions</li><li>Keeps the tools up to date and fixes problems</li></ul></div>
     </div>
@@ -479,7 +529,7 @@ p{line-height:1.55}
   }
   function go(d){ if(d>0&&i===steps.length-1) return show(0); show(i+d); }
   next.onclick=function(){go(1)}; back.onclick=function(){go(-1)};
-  document.addEventListener('click',function(e){ if(e.target.closest('[data-go="next"]')) go(1); });
+  document.addEventListener('click',function(e){ if(e.target.closest('[data-go="next"]')) go(1); var g=e.target.closest('[data-goto]'); if(g) show(parseInt(g.dataset.goto,10)-1); });
   document.addEventListener('keydown',function(e){
     if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!e.target.closest('button,a'))){e.preventDefault();go(1)}
     if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
